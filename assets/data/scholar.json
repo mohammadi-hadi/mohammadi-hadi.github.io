@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-11-17T21:45:27+00:00",
-  "citations": 182,
+  "fetched_at": "2026-11-22T07:47:09+00:00",
+  "citations": 185,
   "h_index": 9,
   "i10_index": 7,
   "publications": {
@@ -32,12 +32,12 @@
     "morality-across-cultures": {
       "title": "Do Large Language Models Understand Morality Across Cultures?",
       "year": 2025,
-      "cited_by": 12
+      "cited_by": 13
     },
     "evalmoraal": {
       "title": "EvalMORAAL: Interpretable Chain-of-Thought and LLM-as-Judge evaluation for moral alignment in large language models",
       "year": 2026,
-      "cited_by": 11
+      "cited_by": 12
     },
     "llm-annotation-reliability": {
       "title": "Assessing the reliability of llms annotations in the context of demographic bias and model explanation",
@@ -49,14 +49,14 @@
       "year": 2024,
       "cited_by": 9
     },
-    "grpo-dpo-cot": {
-      "title": "Evaluating grpo and dpo for faithful chain-of-thought reasoning in llms",
-      "year": 2025,
-      "cited_by": 7
-    },
     "mirrors-societal-moral-standards": {
       "title": "Large language models as mirrors of societal moral standards",
       "year": 2024,
+      "cited_by": 8
+    },
+    "grpo-dpo-cot": {
+      "title": "Evaluating grpo and dpo for faithful chain-of-thought reasoning in llms",
+      "year": 2025,
       "cited_by": 7
     },
     "ai-text-undetectability": {
