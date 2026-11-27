@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-11-24T07:47:14+00:00",
-  "citations": 190,
+  "fetched_at": "2026-11-27T07:47:05+00:00",
+  "citations": 191,
   "h_index": 9,
   "i10_index": 8,
   "publications": {
@@ -59,15 +59,15 @@
       "year": 2025,
       "cited_by": 7
     },
+    "trajectory-judge-what-outcome-only-llm-judges-miss-on-agent-": {
+      "title": "trajectory-judge: What outcome-only LLM judges miss on agent trajectories",
+      "year": 2026,
+      "cited_by": 6
+    },
     "ai-text-undetectability": {
       "title": "Explainability-based token replacement on LLM-generated text",
       "year": 2025,
       "cited_by": 6
-    },
-    "trajectory-judge-what-outcome-only-llm-judges-miss-on-agent-": {
-      "title": "trajectory-judge: What outcome-only LLM judges miss on agent trajectories",
-      "year": 2026,
-      "cited_by": 5
     },
     "cultural-moral-judgments": {
       "title": "Exploring Cultural Variations in Moral Judgments with Large Language Models",
