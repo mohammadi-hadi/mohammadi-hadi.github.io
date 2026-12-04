@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-11-28T07:47:12+00:00",
-  "citations": 192,
+  "fetched_at": "2026-12-04T07:47:06+00:00",
+  "citations": 191,
   "h_index": 9,
   "i10_index": 8,
   "publications": {
@@ -24,14 +24,14 @@
       "year": 2024,
       "cited_by": 19
     },
-    "home-health-care": {
-      "title": "Home health care problem with synchronization visits and considering samples transferring time: a case study in tehran, Iran",
-      "year": 2022,
-      "cited_by": 14
-    },
     "morality-across-cultures": {
       "title": "Do Large Language Models Understand Morality Across Cultures?",
       "year": 2025,
+      "cited_by": 13
+    },
+    "home-health-care": {
+      "title": "Home health care problem with synchronization visits and considering samples transferring time: a case study in tehran, Iran",
+      "year": 2022,
       "cited_by": 13
     },
     "evalmoraal": {
