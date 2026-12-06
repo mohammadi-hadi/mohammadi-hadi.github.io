@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-04T07:47:06+00:00",
-  "citations": 191,
+  "fetched_at": "2026-12-06T07:47:10+00:00",
+  "citations": 192,
   "h_index": 9,
   "i10_index": 8,
   "publications": {
@@ -24,6 +24,11 @@
       "year": 2024,
       "cited_by": 19
     },
+    "evalmoraal": {
+      "title": "EvalMORAAL: Interpretable Chain-of-Thought and LLM-as-Judge evaluation for moral alignment in large language models",
+      "year": 2026,
+      "cited_by": 13
+    },
     "morality-across-cultures": {
       "title": "Do Large Language Models Understand Morality Across Cultures?",
       "year": 2025,
@@ -33,11 +38,6 @@
       "title": "Home health care problem with synchronization visits and considering samples transferring time: a case study in tehran, Iran",
       "year": 2022,
       "cited_by": 13
-    },
-    "evalmoraal": {
-      "title": "EvalMORAAL: Interpretable Chain-of-Thought and LLM-as-Judge evaluation for moral alignment in large language models",
-      "year": 2026,
-      "cited_by": 12
     },
     "llm-annotation-reliability": {
       "title": "Assessing the reliability of llms annotations in the context of demographic bias and model explanation",
