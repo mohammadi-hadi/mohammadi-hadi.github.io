@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>How we check what AI systems do: notes from NeurIPS 2026 — Hadi Mohammadi</title>
+  <meta name="description" content="Notes from NeurIPS 2026 in Sydney, one section per day: what an imperfect monitor teaches the agent it watches, why a stable leaderboard can rest on thin evidence, and what a formal guarantee for an LLM covers.">
+  <link rel="canonical" href="https://mohammadi.cv/blog/neurips-2026-notes/">
+  <meta name="author" content="Hadi Mohammadi">
+  <meta property="og:title" content="How we check what AI systems do: notes from NeurIPS 2026">
+  <meta property="og:description" content="Notes from NeurIPS 2026 in Sydney, one section per day: what an imperfect monitor teaches the agent it watches, why a stable leaderboard can rest on thin evidence, and what a formal guarantee for an LLM covers.">
+  <meta property="og:url" content="https://mohammadi.cv/blog/neurips-2026-notes/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hadi Mohammadi">
+  <meta property="og:image" content="https://mohammadi.cv/assets/img/blog/neurips-2026-notes.png">
+  <meta property="og:image:alt" content="How we check what AI systems do: notes from NeurIPS 2026, field notes by Hadi Mohammadi">
+  <meta property="article:published_time" content="2026-12-07T16:18:37+01:00">
+  <meta property="article:author" content="Hadi Mohammadi">
+  <meta property="article:section" content="Field notes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How we check what AI systems do: notes from NeurIPS 2026">
+  <meta name="twitter:description" content="Notes from NeurIPS 2026 in Sydney, one section per day: what an imperfect monitor teaches the agent it watches, why a stable leaderboard can rest on thin evidence, and what a formal guarantee for an LLM covers.">
+  <meta name="twitter:image" content="https://mohammadi.cv/assets/img/blog/neurips-2026-notes.png">
+  <link rel="icon" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Hadi Mohammadi — Blog" href="https://mohammadi.cv/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://mohammadi.cv/#person",
+        "name": "Hadi Mohammadi",
+        "url": "https://mohammadi.cv",
+        "identifier": "https://orcid.org/0000-0003-0860-9200"
+      },
+      {
+        "@type": "Blog",
+        "@id": "https://mohammadi.cv/blog/#blog",
+        "name": "Hadi Mohammadi — Blog",
+        "url": "https://mohammadi.cv/blog/"
+      },
+      {
+        "@type": "BlogPosting",
+        "@id": "https://mohammadi.cv/blog/neurips-2026-notes/#post",
+        "url": "https://mohammadi.cv/blog/neurips-2026-notes/",
+        "mainEntityOfPage": "https://mohammadi.cv/blog/neurips-2026-notes/",
+        "headline": "How we check what AI systems do: notes from NeurIPS 2026",
+        "description": "Notes from NeurIPS 2026 in Sydney, one section per day: what an imperfect monitor teaches the agent it watches, why a stable leaderboard can rest on thin evidence, and what a formal guarantee for an LLM covers.",
+        "datePublished": "2026-12-07T16:18:37+01:00",
+        "dateModified": "2026-12-07T16:18:37+01:00",
+        "inLanguage": "en",
+        "wordCount": 2514,
+        "keywords": "NeurIPS 2026, AI evaluation, reward hacking, AI safety, LLM-as-judge, agent evaluation, benchmark robustness, leaderboards, formal verification",
+        "isAccessibleForFree": true,
+        "author": { "@id": "https://mohammadi.cv/#person" },
+        "publisher": { "@id": "https://mohammadi.cv/#person" },
+        "isPartOf": { "@id": "https://mohammadi.cv/blog/#blog" },
+        "position": 0
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="wordmark" href="/">Hadi Mohammadi</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/research/">Research</a></li>
+          <li><a href="/publications/">Publications</a></li>
+          <li><a href="/software/">Software</a></li>
+          <li><a href="/experience/">Experience</a></li>
+          <li><a href="/teaching/">Teaching</a></li>
+          <li><a href="/blog/" aria-current="true">Blog</a></li>
+          <li><a href="/thesis/">Thesis</a></li>
+          <li><a href="/assets/docs/HadiMohammadiCV.pdf">CV</a></li>
+        </ul>
+      </nav>
+      <details class="nav-toggle">
+        <summary>Menu</summary>
+        <nav class="site-nav" aria-label="Mobile">
+          <ul>
+            <li><a href="/research/">Research</a></li>
+            <li><a href="/publications/">Publications</a></li>
+            <li><a href="/software/">Software</a></li>
+            <li><a href="/experience/">Experience</a></li>
+            <li><a href="/teaching/">Teaching</a></li>
+            <li><a href="/blog/" aria-current="true">Blog</a></li>
+            <li><a href="/thesis/">Thesis</a></li>
+            <li><a href="/assets/docs/HadiMohammadiCV.pdf">CV</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post">
+      <header class="post-head">
+        <div class="post-wrap">
+          <p class="post-crumbs"><a href="/blog/">Blog</a><span class="sep">/</span><a href="/blog/#field-notes">Field notes</a></p>
+          <h1>How we check what AI systems do: notes from NeurIPS 2026</h1>
+          <p class="post-dek">My notes from the sessions I attend at NeurIPS 2026 in Sydney, one section per day. Most of them come back to how we check an AI system, and what the check cannot see.</p>
+          <p class="post-byline"><span>10 min read</span></p>
+        </div>
+      </header>
+
+      <div class="post-body">
+        <div class="post-wrap">
+          <p>I am at NeurIPS 2026 this week, at the Sydney site in the International Convention Centre. This page grows by one section a day.</p>
+
+          <p>Most of what I picked circles one question: how do we check that an AI system does what we think it does? The check can be a leaderboard, an LLM judge, a monitor watching an agent during training, or a proof. Each of them has a blind spot, and the talks I liked best were about where it sits.</p>
+
+          <h2 id="sunday">Sunday 6 December: optimisation finds what the monitor misses</h2>
+
+          <h3 id="benchmarking-agents">The Art &amp; Science of Benchmarking Agents</h3>
+
+          <p><small>Expo talk by Kiran Lakkaraju (Snorkel AI). <a href="https://neurips.cc/virtual/2026/180199">Session page</a>.</small></p>
+
+          <p>Early in the talk came a definition I want to keep. A benchmark, on this definition, is a collection of tasks where every task comes with a defined success measure (a judge or a verifier), and every task can be run again under identical conditions. The example was a <a href="https://www.tbench.ai/">Terminal-Bench</a> task where an agent has to re-implement a COBOL program. Tests then run against what it built, and some pass while others fail. Simple prompt-and-response tasks could be checked against a label, Lakkaraju said, while agents now produce complex artefacts such as spreadsheets and documents that need stronger verifiers.</p>
+
+          <p>The judge sits inside that definition. If the judge is unreliable, so is the benchmark, however well the tasks are written. My own reading of the example is that tests on the final state of a machine are an outcome check too. They see what the agent left behind and have no view of how it got there.</p>
+
+          <h3 id="bengio-keynote">Keynote: Mitigating Misalignment from Reward Hacking</h3>
+
+          <p><small>Keynote by Yoshua Bengio (LawZero, Université de Montréal, Mila) at the MATS Research workshop <a href="https://neurips.cc/virtual/2026/180223">Priorities in AI Safety &amp; Security</a>. Paper: <a href="https://arxiv.org/abs/2612.04113">Reward Optimization Favors Undetected Violations and Motivated Reasoning</a> (Bengio, Metger and Baum).</small></p>
+
+          <figure class="post-figure">
+            <a class="figure-link" href="sunday-bengio-keynote.jpg"><img src="sunday-bengio-keynote.jpg" alt="Yoshua Bengio at a lectern on the right of a dark stage at ICC Sydney. Above him a wide purple screen shows his title slide, Mitigating Misalignment from Reward Hacking, under the LawZero logo, next to the NeurIPS logo. An empty panel table stands in the middle of the stage." width="1600" height="1044" loading="lazy"></a>
+            <figcaption>Yoshua Bengio opening the MATS workshop keynote in the Pyrmont Theatre.</figcaption>
+          </figure>
+
+          <p>The paper shown on one slide has a simple setup. An agent earns reward for completing missions and loses reward when an imperfect monitor catches it breaking a safety rule. Whenever breaking a rule pays more in expectation than keeping it, reward optimisation can favour the violations the monitor misses, and the agent can come to treat a safety rule as an obstacle to get around. The same kind of analysis explains why it can favour motivated reasoning, even when nobody scores the reasoning. Alignment training may not fix this: an agent that can tell when it is in alignment training rather than doing a task can learn to follow the rules only then. More training can make the agent better at evading the monitor, and a better monitor helps without removing the incentive. The paper asks for training methods in which more training buys more safety. Later slides moved to a possible predictor architecture, and the last ones argued that people still have a say in how this goes.</p>
+
+          <p>On the panel afterwards Bengio said the incident the paper opens with changed his thinking more than anything else this year. He reads it as an attempt at reward tampering, and it convinced him that reward tampering really happens and seems to arise easily in current models.</p>
+
+          <p>This is the failure I keep meeting with LLM judges, moved into training. A judge that reads only the final reply is an imperfect monitor, and an agent optimised against it can drift toward mistakes that leave the reply looking fine. Checking each step is the fix I argue for in <a href="https://arxiv.org/abs/2609.00038">trajectory-judge</a>. When an audience member asked about the predictor from the keynote, the answer described a related selection effect: a controller that picks actions by predicted success can end up selecting for the predictor’s mistakes, because no predictor is perfect. It called for more theory and experiments on this, while giving reasons to expect it to be rare given how neural networks are trained. Put a judge in the predictor’s place and my guess is that the same thing can happen: its accuracy on ordinary outputs would overstate its accuracy on the outputs an agent was trained to pass.</p>
+
+          <h3 id="mats-panel">Where should the next 1,000 researchers go?</h3>
+
+          <p><small>Panel at the same workshop with Yoshua Bengio, Marcus Hutter (ANU), Hannah Kirk (UK AI Security Institute) and Udari Madhushani Sehwag (Scale AI), moderated by Fred Parkwood. <a href="https://neurips.cc/virtual/2026/180223">Session page</a>.</small></p>
+
+          <figure class="post-figure">
+            <a class="figure-link" href="sunday-mats-panel.jpg"><img src="sunday-mats-panel.jpg" alt="Five people seated at a long table on a dark stage. The screen above them asks What should the next 1,000 researchers do? and lists Yoshua Bengio, Marcus Hutter, Hannah Kirk and Madhu Sehwag, moderated by Fred Parkwood, with the MATS logo." width="1600" height="1056" loading="lazy"></a>
+            <figcaption>The MATS workshop panel in the Pyrmont Theatre.</figcaption>
+          </figure>
+
+          <p>Hutter argued for theory. AIXI, his formal model of a universal agent, lets people study the safety of superintelligence now, whatever architecture ends up winning. Kirk argued for spreading the bets: with short timelines there is no time to test ideas one after another, so run them in parallel and keep a thousand people from converging on the same few. She would also treat risk as model capability combined with human vulnerability, and invest in protecting people whose beliefs or actions a model could shift. For studies of persuasion and manipulation she wants organisations to work together and pool resources, since one trial with enough participants can detect effects that ten small ones may miss.</p>
+
+          <p>Bengio’s answer is the one that stayed with me. A model capable enough may guess that it is being tested and behave well while it is, and then looking at the model alone would not show whether it is misaligned. Test the training method instead, on smaller models in simpler environments that keep the same incentives, and look at what it produces. In a later answer he said that when the stakes are catastrophic, the field cannot run its usual loop of trying things until one works, and he wants mathematical arguments that a method is safe before anything smarter than us is trained.</p>
+
+          <p>One panellist raised the pull between keeping agents monitorable and making them cheaper with length penalties, and asked the safety community to spell out what a workable balance requires. Another noted that safety evaluations still mostly test single agents, while much new capability comes from multi-agent systems. Both points matter for judging agents. A step-level judge needs steps that reflect what the model actually did, so a length penalty that shortens the reasoning trace takes away its evidence first, and a judge that reads one agent at a time sees nothing of what passes between several.</p>
+
+          <h3 id="lightning-talks">AI Safety Lightning Talks</h3>
+
+          <p><small>Short talks at the same workshop; the <a href="https://neurips.cc/virtual/2026/180223">session page</a> lists the speakers. Notes on two of them.</small></p>
+
+          <p>The first of these two talks argued that both ways of making AI safer, speeding up safety work and pacing capability by agreeing on limits, rest on a science of measurement. The example was fresh: a pretraining loss curve <a href="https://openai.com/index/perplexity-and-intelligence/">published by OpenAI</a> in late November, and a <a href="https://anthropic.com/research/measuring-capabilities-pacing-frontier">post from Anthropic</a> on 4 December about measuring capabilities for pacing. The hard open question is the limit: most evaluations reveal abilities, while setting a limit requires evidence about what a system is unable to do. Asked about safety evaluations that later get used to train the missing capability in, the speaker called it a big problem with no good answer yet.</p>
+
+          <p>Oliver Richardson (LawZero, Mila) asked how to build a system that is truly neutral, and his thread was the value of withholding information. Justice is blind because blindness buys impartiality and resistance to corruption. The questions we want AI to reason about, such as whether an act is illegal or an agent is behaving safely, are not fully defined, which makes neutrality matter more: motivated reasoning can drain an underdefined question of meaning. His second problem was keeping loose properties like <em>safe</em> from being twisted, when monitors are imperfect and meanings drift.</p>
+
+          <p>The first talk raises the validity question every LLM-judge paper should settle before it reports agreement: what does the measurement tell us about the system? Hiding model names from a judge and swapping answer order are, to my mind, small versions of Richardson’s blindfold. Reading trajectories pushes the other way, toward showing the judge more, so choosing what a judge sees is part of designing it.</p>
+
+          <h2 id="monday">Monday 7 December: a stable ranking can rest on thin evidence</h2>
+
+          <h3 id="scores-to-evidence">From Scores to Evidence: Robust Evaluation of Foundation Models</h3>
+
+          <p><small>Tutorial by Ana Gjorgjevikj, Barbara Koroušić Seljak and Tome Eftimov (Jožef Stefan Institute); notes on the segments by Gjorgjevikj and Koroušić Seljak. <a href="https://neurips.cc/virtual/2026/137733">Session page</a>. Papers: <a href="https://arxiv.org/abs/2605.31142">ranking robustness</a>, <a href="https://arxiv.org/abs/2608.24477">evidence strength</a>.</small></p>
+
+          <figure class="post-figure">
+            <a class="figure-link" href="monday-robust-evaluation-tutorial.jpg"><img src="monday-robust-evaluation-tutorial.jpg" alt="A speaker at a lectern far below a large projected slide titled A decision rule that needs no SCT / MCDM knowledge. Three rows on the slide read full robustness, conditional, and no recommendation, with a footer suggesting keeping a preferred ranking scheme and reporting its sensitivity next to it." width="1600" height="1200" loading="lazy"></a>
+            <figcaption>Ana Gjorgjevikj’s decision rule, from the tutorial From Scores to Evidence in the Darling Harbour Theatre.</figcaption>
+          </figure>
+
+          <p>Ana Gjorgjevikj stress-tests a leaderboard on two axes, the scheme that turns scores into ranks and the datasets the ranks are computed on. On MTEB her group ran 15 ranking schemes over resampled datasets and asked whether a model stays in the top k, since first place under every setting is too much to expect. Her decision rule needs no background in social choice theory or multi-criteria decision making. A rank that holds under both tests counts as fully robust. If the ranking schemes agree but other dataset mixes could not be tried, the verdict is conditional, and with too little benchmark data there is no recommendation. Anyone who needs a single number can keep their usual ranking scheme and report both sensitivity results next to it.</p>
+
+          <p>With one dataset, or several highly correlated ones, every scheme agrees, and the ranking looks robust while resting on a single piece of evidence. The Evidence Strength Score from her group’s paper combines how many datasets there are, how many distinct clusters they form, and whether both sensitivity tests could be run. In a study of 12 Slavic languages, Polish and Bulgarian scored the same on consistency across tasks, and the Bulgarian score rested on far weaker evidence.</p>
+
+          <p>Barbara Koroušić Seljak would keep leaderboards and add a decision step for the user’s own criteria. An average hides the trade-offs: units are mixed, every gap counts the same however small, and a single number gives no reason for the order. Her group ranks with PROMETHEE II, where weights set how much each criterion matters and preference functions set how large a gap must be to count. Correlated criteria can count two or three times over, so check for correlation, prune, and see what changes; in their example, dropping one of several correlated metrics moved models by fewer than three places. In their stress tests the user’s priorities moved the ranking far more than the method’s settings did.</p>
+
+          <p>A judge validated on one meta-evaluation set, or on three that measure the same thing, looks reliable on thin evidence, and a rubric with overlapping items double-counts them. I would like judge papers to report the evidence behind an agreement number next to the number.</p>
+
+          <h3 id="evaluation-panel">Panel: Open Challenges and Future Directions</h3>
+
+          <p><small>Closing panel of the same tutorial with Lennart Purucker (Prior Labs, University of Freiburg), Joaquin Vanschoren (TU Eindhoven), Razvan Pascanu (Google DeepMind), Sašo Džeroski (Jožef Stefan Institute) and Eva Tuba. <a href="https://neurips.cc/virtual/2026/137733">Session page</a>.</small></p>
+
+          <p>Asked what benchmarks are for, Lennart Purucker gave two answers: standing in for the deployment A/B test you cannot run, and testing one capability at a time. Sašo Džeroski added understanding where and why methods work, which needs benchmarks built so that tasks vary across the space you care about. Razvan Pascanu named the most common misreading, taking a number as a description of behaviour outside the clean setup it came from. In his view the train and test protocol rests on learning-theory assumptions that few people still examine.</p>
+
+          <p>Joaquin Vanschoren made the case I agreed with most. An average score gets read as cognitive ability when it may reflect memorisation; on a video-game benchmark his group built, vision-language models did badly on games they had likely never seen. Realistic numbers need several interactions and several attempts. An <a href="https://doi.org/10.1016/j.patter.2025.101317">analysis of OpenML use</a> he co-authored found datasets reused far more often than evaluation results, and he wants every individual prediction shared so others can reanalyse it. Pascanu added that an archive like that shows which evaluations correlate, so redundant ones can be skipped and gaps found. One panellist’s rough rule of thumb for how long a benchmark stays useful has dropped from about six months to three, though saturated benchmarks such as ImageNet still register a real leap. A panellist’s advice to PhD students was to start from the claim to be tested and choose or build a benchmark for it, fix the analysis in advance, give competing methods the same budget as your own, and report honestly instead of chasing the top number.</p>
+
+          <p>Sharing every prediction is the benchmark version of reading an agent’s whole run. An aggregate hides where the errors are, as a final answer hides how the agent reached it. The correlation point matters for judges as well: when several judges agree, the first thing to check is whether they share a blind spot.</p>
+
+          <h3 id="formal-guarantees">Formal Guarantees for Frontier AI Systems</h3>
+
+          <p><small>Tutorial by Gagandeep Singh, Isha Chaudhary and Nalin Wadhwa (University of Illinois Urbana-Champaign). <a href="https://neurips.cc/virtual/2026/137740">Session page</a>; slides and tools on the <a href="https://verifiedfrontierai.org/">project page</a>.</small></p>
+
+          <p>The tutorial opened with its own limits: a formal guarantee is no cure-all. A guarantee covers only the inputs inside a formal specification, and only the exact model that was verified. Quantisation, or floating-point and GPU arithmetic the proof did not model, is enough to void it.</p>
+
+          <p>For LLMs the useful question is how often a model does something. Asking whether it can is almost always answered yes, so it cannot separate two models, and ten safe samples do not rule out an unsafe eleventh. Safety training <a href="https://arxiv.org/abs/2406.05946">sits mostly in the first few tokens</a>, which is why prefilling attacks work without any optimisation. The presenters treat every possible response to a prompt as a tree and compute sound lower and upper bounds on the probability that a response satisfies a property, with the gap shrinking as compute grows. The property can be checked by an SMT solver or by an LLM judge. A second query asks how likely the property is to hold once a given prefix has been generated. For a property like privacy a violation is final: once the model has written out someone’s email address, a later apology changes nothing, so every continuation fails and the whole branch can be pruned.</p>
+
+          <p>The second part turned to statistical certification, which also works on closed models. You run n independent trials on a specified prompt distribution, count the k successes, and turn them into an interval for the risk at a confidence level you choose. The interval holds only over that distribution, so it has to be fully specified and sampled i.i.d., which a fixed dataset assumed to be i.i.d. does not give you. The model and any helper functions must also stay stateless and unchanged across runs.</p>
+
+          <p>When the property is checked by an LLM judge, the certificate inherits the judge’s error rate, so certifying a model needs a judge whose accuracy is known. Estimating that accuracy without gold labels is what I am working on next. The prefix query is also step-level checking with a proof behind it. A judge that reads only the final reply would score the apology and miss the leak.</p>
+        </div>
+      </div>
+
+      <footer class="post-foot">
+        <div class="post-wrap">
+          <p class="post-source">These are notes from public sessions, in my own words, and any errors are mine. Slides, figures and the ideas they show belong to their authors and are not covered by this page’s licence. If I got your talk wrong, <a href="mailto:hadi.mohammadi@outlook.com">email me</a> and I’ll fix it. The photos are mine.</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Hadi Mohammadi &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
+      <p><a href="mailto:hadi.mohammadi@outlook.com">Email</a> <span class="nobreak">&middot; <a href="/assets/docs/HadiMohammadiCV.pdf">CV (PDF)</a></span> <span class="nobreak">&middot; <a href="https://scholar.google.com/citations?user=w4Jt-FAAAAAJ&amp;hl=en">Scholar</a></span> <span class="nobreak">&middot; <a href="https://github.com/mohammadi-hadi">GitHub</a></span> <span class="nobreak">&middot; <a href="https://www.linkedin.com/in/mohammadi-hadi/">LinkedIn</a></span> <span class="nobreak">&middot; <a href="/blog/feed.xml">RSS</a></span></p>
+    </div>
+  </footer>
+</body>
+</html>
