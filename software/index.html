@@ -65,7 +65,7 @@
             "author": { "@id": "https://mohammadi.cv/#person" } } },
           { "@type": "ListItem", "position": 2, "item": {
             "@type": "SoftwareSourceCode", "name": "judgepanel",
-            "description": "Estimate LLM-judge accuracy without gold labels: Dawid-Skene expectation maximisation, agreement statistics, bootstrap uncertainty.",
+            "description": "Estimate LLM-judge accuracy without gold labels: Dawid-Skene EM, agreement statistics, bootstrap uncertainty.",
             "codeRepository": "https://github.com/mohammadi-hadi/judgepanel",
             "programmingLanguage": "Python", "license": "https://opensource.org/licenses/MIT",
             "identifier": "https://doi.org/10.5281/zenodo.21809473",
@@ -80,14 +80,14 @@
             "author": { "@id": "https://mohammadi.cv/#person" } } },
           { "@type": "ListItem", "position": 4, "item": {
             "@type": "SoftwareSourceCode", "name": "arenakit",
-            "description": "Bradley-Terry leaderboard auditing: rank volatility, position bias, intransitivity, connectivity and coverage imbalance.",
+            "description": "Bradley-Terry leaderboards with simultaneous confidence control.",
             "codeRepository": "https://github.com/mohammadi-hadi/arenakit",
             "programmingLanguage": "Python", "license": "https://opensource.org/licenses/MIT",
             "identifier": "https://doi.org/10.5281/zenodo.21813309",
             "author": { "@id": "https://mohammadi.cv/#person" } } },
           { "@type": "ListItem", "position": 5, "item": {
             "@type": "SoftwareSourceCode", "name": "abkit",
-            "description": "Sample-ratio, contamination, peeking, multiple-testing and winner's-curse checks for A/B experiment readouts.",
+            "description": "Sample-ratio, peeking, multiple-testing and winner's-curse checks for experiment readouts.",
             "codeRepository": "https://github.com/mohammadi-hadi/abkit",
             "programmingLanguage": "Python", "license": "https://opensource.org/licenses/MIT",
             "identifier": "https://doi.org/10.5281/zenodo.21809478",
@@ -150,7 +150,7 @@
             "author": { "@id": "https://mohammadi.cv/#person" } } },
           { "@type": "ListItem", "position": 14, "item": {
             "@type": "SoftwareSourceCode", "name": "retainkit",
-            "description": "Context and memory policies for LLM agents, scored by whether the turns that answer a question survive the token budget.",
+            "description": "Context and memory policies for LLM agents, scored by the evidence that survives the token budget.",
             "codeRepository": "https://github.com/mohammadi-hadi/retainkit",
             "programmingLanguage": "Python", "license": "https://opensource.org/licenses/MIT",
             "identifier": "https://doi.org/10.5281/zenodo.22352964",
@@ -308,7 +308,7 @@
             <article class="pkg-card" id="retainkit">
               <h4 class="pkg-name"><a href="https://github.com/mohammadi-hadi/retainkit" target="_blank" rel="noopener">retainkit</a></h4>
               <p class="pkg-lede">How much of the conversation is still in front of the model.</p>
-              <p class="pkg-note">An agent that has talked to someone for thirty sessions drops most of it on every turn, and what it drops decides what it can still answer. retainkit takes a transcript, a question and the turns that answer it, and reports whether those turns survived the budget. Over 1,527 LoCoMo questions at 2,048 tokens a sliding window holds the evidence for 7.7% and a searched long-term store for 62.7%; three sessions back the window holds none of it.</p>
+              <p class="pkg-note">An agent that has talked to someone for thirty sessions drops most of it on every turn, and what it drops decides what it can still answer. retainkit takes a transcript, a question and the turns that answer it, and reports whether those turns survived the budget. Over 1,527 LoCoMo questions at 2,048 tokens a sliding window holds the evidence for 7.7% of questions and retrieval for 59.5%; three sessions back the window holds none of it.</p>
               <div class="pkg-foot">
                 <p class="pkg-cmd">pip install retainkit</p>
                 <p class="pkg-links">
