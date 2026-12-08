@@ -564,10 +564,10 @@
 
   <!-- Paper Header -->
   <header class="paper-header">
-    <div class="paper-meta">Workshop paper &middot; ACL 2025</div>
+    <div class="paper-meta">Workshop paper &middot; GeBNLP at ACL 2025</div>
     <h1 class="paper-title">Assessing the Reliability of LLMs Annotations in the Context of Demographic Bias and Model Explanation</h1>
     <div class="paper-authors">
-      <strong>Hadi Mohammadi</strong>, Tina Shahedi, Pablo Mosteiro, Massimo Poesio, Robert A. Bagheri, Anastasia Giachanou
+      <strong>Hadi Mohammadi</strong><sup>&dagger;</sup>, Tina Shahedi<sup>&dagger;</sup>, Pablo Mosteiro, Massimo Poesio, Robert A. Bagheri, Anastasia Giachanou<br><span style="font-size:0.85rem;"><sup>&dagger;</sup> Equal contribution</span>
     </div>
     <div class="paper-affiliation">
       Utrecht University, The Netherlands &middot; Queen Mary University of London, UK
@@ -596,13 +596,10 @@
     <h2 class="section-title">Abstract</h2>
     <div class="abstract-text">
       <p>
-        Large Language Models (LLMs) are increasingly used for data annotation in NLP tasks, particularly for subjective tasks like hate speech detection where human annotation is expensive and potentially traumatic. However, the reliability of LLM-generated annotations, especially in the context of demographic biases and model explanations, remains understudied. This paper presents a comprehensive evaluation of LLM annotation reliability for sexism detection.
+        Understanding the sources of variability in annotations is crucial for developing fair NLP systems, especially for tasks like sexism detection where demographic bias is a concern. This study investigates the extent to which annotator demographic features influence labeling decisions compared to text content. Using a Generalized Linear Mixed Model, we quantify this influence, finding that while statistically present, demographic factors account for a minor fraction (~8%) of the observed variance, with tweet content being the dominant factor.
       </p>
       <p>
-        Using a Generalized Linear Mixed Model (GLMM) approach, we examine annotation variability in sexism detection tasks. Our findings reveal that demographic factors account for a minor fraction (8%) of the observed variance, with tweet content being the dominant factor. We also find that persona-based prompting approaches often fail to enhance, and sometimes degrade, performance compared to baseline models.
-      </p>
-      <p>
-        Through Explainable AI analysis, we demonstrate that model predictions rely heavily on content-specific tokens related to sexism, rather than correlates of demographic characteristics. This work recommends prioritizing content-driven explanations and robust annotation protocols over demographic persona simulation for achieving fairness in NLP systems.
+        We then assess the reliability of Generative AI (GenAI) models as annotators, specifically evaluating if guiding them with demographic personas improves alignment with human judgments. Our results indicate that simplistic persona prompting often fails to enhance, and sometimes degrades, performance compared to baseline models. Furthermore, explainable AI (XAI) techniques reveal that model predictions rely heavily on content-specific tokens related to sexism, rather than correlates of demographic characteristics. We argue that focusing on content-driven explanations and robust annotation protocols offers a more reliable path towards fairness than potentially persona simulation.
       </p>
     </div>
   </section>
@@ -613,19 +610,19 @@
     <div class="contributions-grid">
       <div class="contribution-item">
         <h3 class="contribution-title">Reliability assessment framework</h3>
-        <p class="contribution-desc">A comprehensive framework for evaluating LLM annotation reliability that considers both accuracy and consistency across demographic groups.</p>
+        <p class="contribution-desc">How much annotator demographics, compared with tweet content, explain human sexism labels, and whether demographic personas make LLM annotators match people better.</p>
       </div>
       <div class="contribution-item">
         <h3 class="contribution-title">Mixed-effects analysis</h3>
-        <p class="contribution-desc">Advanced statistical modeling to quantify the impact of demographic factors on LLM annotation quality and identify systematic biases.</p>
+        <p class="contribution-desc">A generalized linear mixed model shows that annotator demographics explain about 8% of the variance in human labels; tweet content dominates.</p>
       </div>
       <div class="contribution-item">
-        <h3 class="contribution-title">Explanation evaluation</h3>
-        <p class="contribution-desc">Analysis of LLM-generated explanations quality and consistency, revealing discrepancies between stated reasoning and actual predictions.</p>
+        <h3 class="contribution-title">Explanation analysis</h3>
+        <p class="contribution-desc">SHAP attributions show that model predictions rest on content-specific tokens related to sexism, not on correlates of demographic characteristics.</p>
       </div>
       <div class="contribution-item">
         <h3 class="contribution-title">Practical guidelines</h3>
-        <p class="contribution-desc">Concrete recommendations for using LLMs in annotation tasks, including strategies for bias mitigation and quality control.</p>
+        <p class="contribution-desc">The paper recommends content-driven explanations and well-designed annotation protocols over simulating demographic personas.</p>
       </div>
     </div>
   </section>
