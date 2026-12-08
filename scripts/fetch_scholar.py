@@ -45,6 +45,11 @@ OUT = Path(__file__).resolve().parents[1] / "assets" / "data" / "scholar.json"
 # detail-page directory names under /publications/.
 SLUGS = {
     "evalmoraal": "evalmoraal",
+    "trajectory judge what outcome only": "trajectory-judge",
+    "ra dpo reliability aware": "ra-dpo",
+    "reliability aware sexism detection": "ra-dpo",
+    "learning sexism detection using multi agent": "map-po",
+    "let me explain explainable nlp": "thesis",
     "do large language models understand morality": "morality-across-cultures",
     "exploring cultural variations in moral judgments": "cultural-moral-judgments",
     "assessing the reliability of llms": "llm-annotation-reliability",
