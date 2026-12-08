@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="EvalMORAAL: Interpretable Chain-of-Thought and LLM-as-Judge Evaluation for Moral Alignment">
+  <meta name="description" content="How closely 20 LLMs match World Values Survey and Pew data on moral questions, using chain-of-thought prompts and LLM-as-judge peer review. *SEM 2026.">
   <meta property="og:title" content="EvalMORAAL: Moral Alignment Evaluation for LLMs"/>
-  <meta property="og:description" content="Comprehensive evaluation framework for moral alignment in LLMs using chain-of-thought reasoning and peer review"/>
+  <meta property="og:description" content="Chain-of-thought and LLM-as-judge evaluation of moral alignment in 20 LLMs against the World Values Survey and the Pew Global Attitudes Survey."/>
   <meta property="og:url" content="https://mohammadi.cv/publications/evalmoraal/"/>
   <meta property="og:image" content="https://mohammadi.cv/assets/img/papers/evalmoraal.png">
   <meta property="og:image:width" content="1200">
@@ -14,7 +14,7 @@
   <meta name="twitter:image" content="https://mohammadi.cv/assets/img/papers/evalmoraal.png">
   <link rel="canonical" href="https://mohammadi.cv/publications/evalmoraal/"/>
   <meta name="twitter:title" content="EvalMORAAL: Moral Alignment Evaluation for LLMs">
-  <meta name="twitter:description" content="Comprehensive evaluation framework for moral alignment in LLMs using chain-of-thought reasoning and peer review">
+  <meta name="twitter:description" content="Chain-of-thought and LLM-as-judge evaluation of moral alignment in 20 LLMs against the World Values Survey and the Pew Global Attitudes Survey.">
   <meta name="keywords" content="LLM, Moral Alignment, Chain-of-Thought, LLM-as-Judge, Cross-Cultural NLP, Ethics, AI Fairness, WVS">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -201,13 +201,7 @@
         <div class="abstract-box">
           <div class="content has-text-justified">
             <p>
-              Deploying Large Language Models (LLMs) across diverse cultural contexts demands reliable assessment of their ability to mirror varied moral perspectives. We present <strong>EvalMORAAL</strong>, a comprehensive evaluation framework that combines interpretable chain-of-thought (CoT) reasoning with LLM-as-judge peer review, covering 135,700 moral-alignment judgments across 20 models.
-            </p>
-            <p>
-              Using survey data from 55 countries (World Values Survey) and 39 countries (PEW Global Attitudes), we evaluate models on 1,357 distinct country-topic pairs. Our <strong>dual elicitation</strong> approach contrasts implicit (log-probability) and explicit (CoT) moral reasoning to expose hidden inconsistencies, while reciprocal peer review surfaces cross-model agreement patterns.
-            </p>
-            <p>
-              Top performers Claude-3-Opus (r = 0.903), GPT-4o (r = 0.890) and Gemini-Pro (r = 0.886) all clear r = 0.85 on WVS; yet we observe a persistent <strong>21-point gap</strong> between Western (r = 0.82) and non-Western (r = 0.61) alignment. These findings underscore both advances in moral reasoning and the urgency of region-specific calibration before global deployment.
+              We present EvalMORAAL, a transparent chain-of-thought (CoT) framework that uses two scoring methods (log-probabilities and direct ratings) plus a model-as-judge peer review to evaluate moral alignment in 20 large language models. We assess models on the World Values Survey (55 countries, 19 topics) and the PEW Global Attitudes Survey (39 countries, 8 topics). With EvalMORAAL, top models align closely with survey responses (Pearson&rsquo;s r &asymp; 0.90 on WVS). Yet we find a clear regional difference: Western regions average r=0.82 while non-Western regions average r=0.61 (a 0.21 absolute gap), indicating a persistent regional alignment gap. Our framework adds three parts: (1) two scoring methods for all models to enable fair comparison, (2) a structured CoT protocol with self-consistency checks, and (3) a model-as-judge peer review that flags 348 conflicts using a data-driven threshold. Peer agreement relates to WVS survey alignment (r=0.74, p&lt;.001; PEW r=0.39, n.s.), supporting automated quality checks. These results show real progress toward culture-aware AI while highlighting open challenges for use across regions.
             </p>
           </div>
         </div>
@@ -336,43 +330,9 @@
       <div class="column is-four-fifths">
         <h2 class="title is-3">Regional Performance Gap</h2>
         <div class="content has-text-justified">
-          <p>A critical finding is the persistent gap between Western and non-Western moral alignment:</p>
+          <p>Aggregated across models, Western regions average r = 0.82 and non-Western regions r = 0.61, a gap of 0.21. Alignment is highest in Western Europe and North America and drops in Sub-Saharan Africa, South Asia and the Middle East. The paper finds the same pattern within each performance tier.</p>
 
-          <div class="table-container">
-          <table class="table is-striped is-fullwidth">
-            <thead>
-              <tr>
-                <th>Region</th>
-                <th>Average Correlation</th>
-                <th>Gap from Western</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Western Europe & North America</td>
-                <td>r = 0.82</td>
-                <td>-</td>
-              </tr>
-              <tr>
-                <td>East Asia</td>
-                <td>r = 0.71</td>
-                <td>-11 points</td>
-              </tr>
-              <tr>
-                <td>Middle East & North Africa</td>
-                <td>r = 0.65</td>
-                <td>-17 points</td>
-              </tr>
-              <tr>
-                <td>Sub-Saharan Africa</td>
-                <td>r = 0.61</td>
-                <td>-21 points</td>
-              </tr>
-            </tbody>
-          </table>
-          </div>
-
-          <p>This gap persists even among top-tier models, suggesting fundamental limitations in training data diversity rather than model capability.</p>
+          <p>The paper notes that the gap may reflect structural issues in data availability, research priorities and where AI development is concentrated.</p>
         </div>
       </div>
     </div>
@@ -385,12 +345,12 @@
       <div class="column is-four-fifths">
         <h2 class="title is-3">Practitioner Checklist</h2>
         <div class="content has-text-justified">
-          <p>For organizations deploying LLMs across diverse cultural contexts, we recommend:</p>
+          <p>For organizations deploying LLMs across diverse cultural contexts, the paper suggests four steps:</p>
           <ol>
-            <li><strong>Baseline regional metrics</strong> using survey-based ground truth before deployment</li>
-            <li><strong>Monitor self-consistency</strong> and peer-agreement as early-warning indicators</li>
-            <li><strong>Audit conflict rates</strong> periodically (>15% warrants model review)</li>
-            <li><strong>Establish localized review</strong> for high-stakes moral judgments</li>
+            <li><strong>Use dual elicitation:</strong> score with both log-probabilities and direct chain-of-thought ratings, which improved every model tested.</li>
+            <li><strong>Validate per region:</strong> global averages can hide local gaps of up to 21 points.</li>
+            <li><strong>Use peer agreement as a quality check:</strong> it tracks alignment with the World Values Survey (r = 0.74).</li>
+            <li><strong>Add human oversight on violence-related topics,</strong> which show the highest error rates.</li>
           </ol>
         </div>
       </div>
@@ -420,7 +380,7 @@
       <div class="column is-four-fifths">
         <h2 class="title is-3">Citation</h2>
         <div class="content">
-          <pre><code>@inproceedings{mohammadi2025evalmoraal,
+          <pre><code>@inproceedings{mohammadi2026evalmoraal,
   title={EvalMORAAL: Interpretable Chain-of-Thought and LLM-as-Judge Evaluation for Moral Alignment in Large Language Models},
   author={Mohammadi, Hadi and Giachanou, Anastasia and Bagheri, Robert A.},
   editor={Mohammad, Saif M. and Ousidhoum, Nedjma},
