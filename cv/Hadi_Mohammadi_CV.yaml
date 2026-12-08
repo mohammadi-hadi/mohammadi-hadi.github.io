@@ -141,13 +141,13 @@ cv:
           - Wang, S.
           - Raeissi, M. M.
           - Giachanou, A.
-        journal: 'Findings of EACL 2027 (accepted)'
+        journal: 'Findings of EACL 2027, accepted'
         date: 2026
         url: https://arxiv.org/abs/2608.12330
       - title: 'trajectory-judge: What Outcome-Only LLM Judges Miss on Agent Trajectories'
         authors:
           - '***Mohammadi, H.***'
-        journal: 'NeurIPS 2026 Workshop "Who Verifies the Agents?" (accepted)'
+        journal: 'NeurIPS 2026 Workshop "Who Verifies the Agents?", accepted'
         date: 2026
         url: https://arxiv.org/abs/2609.00038
       - title: Reasoning–Answer Entailment Under GRPO and DPO Fine-Tuning
@@ -180,7 +180,7 @@ cv:
           - Poesio, M.
           - Bagheri, R. A.
           - Giachanou, A.
-        journal: 'GeBNLP Workshop, ACL 2025, pp. 92–104 († equal contribution)'
+        journal: 'GeBNLP Workshop, ACL 2025, pp. 92–104; † equal contribution'
         date: 2025
         url: https://mohammadi.cv/publications/llm-annotation-reliability/
       - title: Do Large Language Models Understand Morality Across Cultures?
@@ -221,7 +221,7 @@ cv:
           - Mustica, P.
           - Schilpzand, R.
           - van Witteloostuijn, A.
-        journal: Strategic Organization (under revision)
+        journal: Strategic Organization, under revision
         date: 2025
       - title: 'Novel Approaches in Financial Fraud Detection: Hybrid Machine Learning and Uncertainty-Based Deep Learning'
         authors:
@@ -268,7 +268,7 @@ cv:
       - title: 'Statistical Reinforcement Learning with Application in Dynamic Pricing Problem: Learning from Customer Interaction based on Bayesian Approach'
         authors:
           - '***Mohammadi, H.***'
-        journal: 'Tehran: Arshadan Publication (book, in Persian)'
+        journal: 'Book in Persian, Arshadan Publication, Tehran'
         date: 2022
       - title: 'Home Health Care Problem with Synchronization Visits and Considering Samples Transferring Time: A Case Study in Tehran, Iran'
         authors:
