@@ -72,6 +72,7 @@
             "author": { "@id": "https://mohammadi.cv/#person" } } },
           { "@type": "ListItem", "position": 3, "item": {
             "@type": "SoftwareSourceCode", "name": "trajectory-judge",
+            "citation": "https://arxiv.org/abs/2609.00038",
             "description": "How much an LLM judge misses when an agent reaches the right answer the wrong way: a synthetic tool-using environment with injected faults.",
             "codeRepository": "https://github.com/mohammadi-hadi/trajectory-judge",
             "programmingLanguage": "Python", "license": "https://opensource.org/licenses/MIT",
@@ -269,7 +270,7 @@
             <article class="pkg-card">
               <h4 class="pkg-name"><a href="https://github.com/mohammadi-hadi/trajectory-judge" target="_blank" rel="noopener">trajectory-judge</a></h4>
               <p class="pkg-lede">What outcome-only evaluation misses about agents.</p>
-              <p class="pkg-note">If the final answer is right, outcome-only judging cannot see that the agent skipped a required check, acted against what a tool returned, or promised something no observation supports. A synthetic environment with those faults injected on purpose measures the gap between outcome-only, step-rubric and self-consistency judging.</p>
+              <p class="pkg-note">If the final answer is right, outcome-only judging cannot see that the agent skipped a required check, acted against what a tool returned, or promised something no observation supports. A synthetic environment with those faults injected on purpose measures the gap between outcome-only, step-rubric and self-consistency judging. On the 200 planted faults that leave the reply unchanged, a 14B judge reading only the reply flags their correct twins just as often; told to check each step, the same model catches all 200, with no false alarm on the 100 correct runs. Over all 300 faults it catches 257. It is the code behind a NeurIPS 2026 workshop paper.</p>
               <div class="pkg-foot">
                 <p class="pkg-cmd">pip install trajectory-judge</p>
                 <p class="pkg-links">
