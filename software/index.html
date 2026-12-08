@@ -238,7 +238,7 @@
           </div>
           <div class="pkg-grid">
 
-            <article class="pkg-card">
+            <article class="pkg-card" id="judgekit">
               <h4 class="pkg-name"><a href="https://github.com/mohammadi-hadi/judgekit" target="_blank" rel="noopener">judgekit</a></h4>
               <p class="pkg-lede">Which way the judge leans, and by how much.</p>
               <p class="pkg-note">Position preference, verbosity bias, self-preference, central tendency and over-confidence, each with a bootstrap interval. One synthetic judge in its own test suite agrees with humans at 0.80 quadratic-weighted kappa while carrying a verbosity bias of +0.82. Agreement is not an audit.</p>
@@ -253,7 +253,7 @@
               </div>
             </article>
 
-            <article class="pkg-card">
+            <article class="pkg-card" id="judgepanel">
               <h4 class="pkg-name"><a href="https://github.com/mohammadi-hadi/judgepanel" target="_blank" rel="noopener">judgepanel</a></h4>
               <p class="pkg-lede">Estimate judge accuracy when there are no gold labels.</p>
               <p class="pkg-note">When several imperfect judges label the same items, the pattern of their disagreement reveals who is reliable. A Dawid&ndash;Skene fit recovers each judge’s confusion matrix, the class prevalence, and a posterior over every item’s true label, weighted by judge quality rather than one judge, one vote. Pure NumPy, deterministic.</p>
@@ -267,7 +267,7 @@
               </div>
             </article>
 
-            <article class="pkg-card">
+            <article class="pkg-card" id="trajectory-judge">
               <h4 class="pkg-name"><a href="https://github.com/mohammadi-hadi/trajectory-judge" target="_blank" rel="noopener">trajectory-judge</a></h4>
               <p class="pkg-lede">What outcome-only evaluation misses about agents.</p>
               <p class="pkg-note">If the final answer is right, outcome-only judging cannot see that the agent skipped a required check, acted against what a tool returned, or promised something no observation supports. A synthetic environment with those faults injected on purpose measures the gap between outcome-only, step-rubric and self-consistency judging. On the 200 planted faults that leave the reply unchanged, a 14B judge reading only the reply flags their correct twins just as often; told to check each step, the same model catches all 200, with no false alarm on the 100 correct runs. Over all 300 faults it catches 257. It is the code behind a NeurIPS 2026 workshop paper.</p>
@@ -281,7 +281,7 @@
               </div>
             </article>
 
-            <article class="pkg-card">
+            <article class="pkg-card" id="arenakit">
               <h4 class="pkg-name"><a href="https://github.com/mohammadi-hadi/arenakit" target="_blank" rel="noopener">arenakit</a></h4>
               <p class="pkg-lede">How much of the order survives its own uncertainty.</p>
               <p class="pkg-note">arenakit fits the same Bradley&ndash;Terry model the public boards use, then reports which parts of the published order the evidence actually carries: rank volatility, position bias, intransitive cycles, halves of a board that never met, and comparison budgets spent mostly at the top.</p>
@@ -305,7 +305,7 @@
           </div>
           <div class="pkg-grid">
 
-            <article class="pkg-card">
+            <article class="pkg-card" id="retainkit">
               <h4 class="pkg-name"><a href="https://github.com/mohammadi-hadi/retainkit" target="_blank" rel="noopener">retainkit</a></h4>
               <p class="pkg-lede">How much of the conversation is still in front of the model.</p>
               <p class="pkg-note">An agent that has talked to someone for thirty sessions drops most of it on every turn, and what it drops decides what it can still answer. retainkit takes a transcript, a question and the turns that answer it, and reports whether those turns survived the budget. Over 1,527 LoCoMo questions at 2,048 tokens a sliding window holds the evidence for 7.7% and a searched long-term store for 62.7%; three sessions back the window holds none of it.</p>
@@ -329,7 +329,7 @@
           </div>
           <div class="pkg-grid">
 
-            <article class="pkg-card">
+            <article class="pkg-card" id="abkit">
               <h4 class="pkg-name"><a href="https://github.com/mohammadi-hadi/abkit" target="_blank" rel="noopener">abkit</a></h4>
               <p class="pkg-lede">Sample-ratio mismatch, peeking, multiple testing and the winner’s curse.</p>
               <p class="pkg-note">A readout can say &ldquo;B wins, p&nbsp;=&nbsp;0.03, ship it&rdquo; while any of those is true, and none of them shows up in the p-value. abkit measures each failure mode from the per-unit data and flags what leaves the range a healthy experiment could occupy.</p>
@@ -343,7 +343,7 @@
               </div>
             </article>
 
-            <article class="pkg-card">
+            <article class="pkg-card" id="abeval">
               <h4 class="pkg-name"><a href="https://github.com/mohammadi-hadi/abeval" target="_blank" rel="noopener">abeval</a></h4>
               <p class="pkg-lede">Treat an eval like the A/B test it is.</p>
               <p class="pkg-note">Eval scores are sample estimates reported as exact numbers: &ldquo;our prompt scores 76.5%, the old one 63.5%, ship it.&rdquo; On two hundred items, much smaller gaps than that are noise. Confidence intervals for one run, paired tests for two on the same items, sample-size planning <em>before</em> you spend on inference. Standard library only.</p>
@@ -358,7 +358,7 @@
               </div>
             </article>
 
-            <article class="pkg-card">
+            <article class="pkg-card" id="calikit">
               <h4 class="pkg-name"><a href="https://github.com/mohammadi-hadi/calikit" target="_blank" rel="noopener">calikit</a></h4>
               <p class="pkg-lede">A model that says 90% should be right nine times out of ten.</p>
               <p class="pkg-note">Most are not: modern classifiers, and LLM judges scoring on a 1&ndash;10 scale, are routinely over-confident, and accuracy alone never shows it. Reliability diagrams, expected calibration error and Brier decomposition with intervals, a significance test that separates real miscalibration from sampling noise, and the temperature that fixes it. No dependencies.</p>
@@ -383,7 +383,7 @@
           </div>
           <div class="pkg-grid">
 
-            <article class="pkg-card">
+            <article class="pkg-card" id="raterkit">
               <h4 class="pkg-name"><a href="https://github.com/mohammadi-hadi/raterkit" target="_blank" rel="noopener">raterkit</a></h4>
               <p class="pkg-lede">What the raters agreed on, and where they did not.</p>
               <p class="pkg-note">Raters get careless, biased, tired by the end of the queue, or graded against gold that was quietly wrong. raterkit measures reliability, rogue and leaning raters, competence drift, split leakage and stale gold. On the raw GoEmotions ratings, 27 of 28 emotions fall below the 0.667 agreement floor.</p>
@@ -397,7 +397,7 @@
               </div>
             </article>
 
-            <article class="pkg-card">
+            <article class="pkg-card" id="rankkit">
               <h4 class="pkg-name"><a href="https://github.com/mohammadi-hadi/rankkit" target="_blank" rel="noopener">rankkit</a></h4>
               <p class="pkg-lede">Ranking metrics with error bars, and click metrics that survive position bias.</p>
               <p class="pkg-note">&ldquo;NDCG@10 went from 0.826 to 0.862, ship it&rdquo; is missing two things. An interval: on a few hundred queries, gaps much smaller than that are routinely noise. And a correction, because if your labels are clicks rather than judgements, the metric is measuring what the incumbent ranker put on top, and will quietly tell you every candidate is worse than production.</p>
@@ -412,7 +412,7 @@
               </div>
             </article>
 
-            <article class="pkg-card">
+            <article class="pkg-card" id="explainkit">
               <h4 class="pkg-name"><a href="https://github.com/mohammadi-hadi/explainkit" target="_blank" rel="noopener">explainkit</a></h4>
               <p class="pkg-lede">Explain the classifier, then test the explanation.</p>
               <p class="pkg-note">Most token heatmaps are never tested. explainkit computes word-level attributions for anything behind a <code>predict_proba</code>-style callable, then makes them earn their keep: select the tokens carrying 95% of corpus importance, steer an annotator toward them, swap them out to see whether the verdict survives, and score the chain for faithfulness, plausibility and cross-method agreement. The pipeline behind <a href="/publications/">the published work</a> on transparent text classification.</p>
