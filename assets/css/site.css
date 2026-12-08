@@ -2326,3 +2326,70 @@ li[id] {
     transform: scale(0.72);
   }
 }
+
+/* ---------- Justified running text ----------
+   Paragraphs line up on both edges. Hyphenation keeps the word gaps small;
+   links, code and titles are never split. Bullet lists, cards and timeline
+   notes sit in narrower columns, where justifying opens wide gaps, so they
+   are justified only where their column is wide enough. */
+.prose p:not([class]),
+.post-wrap p:not([class]),
+.post-item p:not([class]),
+.abstract-text p:not([class]),
+.findings-box p:not([class]),
+.section-lede {
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
+  -webkit-hyphenate-limit-before: 3;
+  -webkit-hyphenate-limit-after: 2;
+  text-wrap: pretty;
+}
+
+/* Bullet lists: wide screens only. */
+@media (min-width: 621px) {
+  .prose li:not([class]),
+  .post-wrap li:not([class]),
+  .framework-list li:not([class]),
+  .finding-list li:not([class]),
+  .findings-list li:not([class]),
+  .implications-list li:not([class]),
+  .results-details li:not([class]) {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 6 3 2;
+    text-wrap: pretty;
+  }
+}
+
+/* Cards and notes: phones, where each card is full width. */
+@media (max-width: 620px) {
+  .door p:not([class]),
+  .interest-card p:not([class]),
+  .tl-note,
+  .step-content p:not([class]),
+  .step-desc,
+  .contribution-desc,
+  .pub-desc,
+  .pkg-lede,
+  .pkg-note {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 6 3 2;
+    -webkit-hyphenate-limit-before: 3;
+    -webkit-hyphenate-limit-after: 2;
+    text-wrap: pretty;
+  }
+}
+
+.prose a, .prose cite, .prose code,
+.post-wrap a, .post-wrap cite, .post-wrap code,
+.post-item a, .abstract-text a, .findings-box a, .section-lede a,
+.door a, .interest-card a, .pub-desc a, .pkg-note a, .pkg-lede a,
+.pkg-note code, .pkg-lede code {
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
