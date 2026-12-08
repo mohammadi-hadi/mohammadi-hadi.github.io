@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://mohammadi.cv/assets/img/papers/cultural-moral-judgments.png">
   <link rel="canonical" href="https://mohammadi.cv/publications/cultural-moral-judgments/">
-  <meta name="keywords" content="LLM, Cultural AI, Moral Judgments, Cross-Cultural NLP, Hofstede, Moral Foundations Theory">
+  <meta name="keywords" content="LLM, Cultural AI, Moral Judgments, Cross-Cultural NLP, World Values Survey, Pew Global Attitudes Survey, W.E.I.R.D.">
 
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -478,6 +478,9 @@
       <a href="https://arxiv.org/abs/2506.12433" class="paper-link" target="_blank">
         arXiv
       </a>
+      <a href="https://doi.org/10.5281/zenodo.20091842" class="paper-link" target="_blank">
+        Zenodo
+      </a>
       <a href="#citation" class="paper-link">
         Cite
       </a>
@@ -490,13 +493,7 @@
       <h2 class="section-title">Abstract</h2>
       <div class="abstract-text">
         <p>
-          As Large Language Models (LLMs) are increasingly deployed in global applications, understanding how they represent and reason about moral values across different cultures becomes critical. This research investigates whether LLMs can accurately capture cultural variations in moral reasoning using data from the World Values Survey (WVS).
-        </p>
-        <p>
-          We introduce log-probability-based moral justifiability scores to assess how well different LLMs align with culturally diverse moral perspectives. Our analysis compares smaller models (GPT-2, OPT, BLOOMZ, Qwen) with advanced instruction-tuned models (GPT-4o, Gemma-2-9b-it, Llama-3.3-70B-Instruct), finding that instruction-tuned models achieved substantially higher positive correlations with human moral judgments across cultures.
-        </p>
-        <p>
-          This work has important implications for the responsible deployment of AI systems in culturally diverse contexts and highlights the need for evaluation methodologies that account for cultural variations in moral reasoning.
+          Large Language Models (LLMs) have shown strong performance across many tasks, but their ability to capture culturally diverse moral values remains unclear. In this paper, we examine whether LLMs mirror variations in moral attitudes reported by the World Values Survey (WVS) and the Pew Research Center&rsquo;s Global Attitudes Survey (PEW). We compare smaller monolingual and multilingual models (GPT-2, OPT, BLOOMZ, and Qwen) with recent instruction-tuned models (GPT-4o, GPT-4o-mini, Gemma-2-9b-it, and Llama-3.3-70B-Instruct). Using log-probability-based moral justifiability scores, we correlate each model&rsquo;s outputs with survey data covering a broad set of ethical topics. Our results show that many earlier or smaller models often produce near-zero or negative correlations with human judgments. In contrast, advanced instruction-tuned models achieve substantially higher positive correlations, suggesting they better reflect real-world moral attitudes. We provide a detailed regional analysis revealing that models align better with Western, Educated, Industrialized, Rich, and Democratic (W.E.I.R.D.) nations than with other regions. While scaling model size and using instruction tuning improves alignment with cross-cultural moral norms, challenges remain for certain topics and regions. We discuss these findings in relation to bias analysis, training data diversity, information retrieval implications, and strategies for improving the cultural sensitivity of LLMs.
         </p>
       </div>
     </section>
@@ -622,7 +619,7 @@
         <button class="copy-btn" onclick="copyBibtex()">
           <i class="svg-icon" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="/assets/img/icons.svg#fa-copy"/></svg></i> Copy
         </button>
-        <pre class="citation-code">@article{mohammadi2024cultural,
+        <pre class="citation-code">@article{mohammadi2026cultural,
   title={Exploring Cultural Variations in Moral Judgments with Large Language Models},
   author={Mohammadi, Hadi and Bagheri, Robert A.},
   journal={Computational Linguistics in the Netherlands Journal},
