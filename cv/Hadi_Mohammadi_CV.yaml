@@ -3,7 +3,7 @@
 # Single source of truth for Hadi Mohammadi's CV.
 #
 # HOW TO UPDATE YOUR CV:
-#   1. Edit this file — easiest way: open
+#   1. Edit this file. The easiest way: open
 #      https://github.com/mohammadi-hadi/mohammadi-hadi.github.io/edit/main/cv/Hadi_Mohammadi_CV.yaml
 #   2. Commit the change.
 #   3. A GitHub Action rebuilds the PDF automatically (~2 min) and the website
@@ -283,34 +283,34 @@ cv:
         doi: 10.3390/ijerph192215036
 
     Grants & Awards:
-      - bullet: '**Best Oral Presentation**, IOPS Winter Conference 2025 — cultural moral alignment in LLMs (Dec 2025).'
-      - bullet: '**Applied Data Science Grant, €5K** — CV Priority Sorter for fair prioritization; with R. A. Bagheri, G. Krempl, J. Sparla (Dec 2025).'
-      - bullet: '**Applied Data Science Grant, €5K** — rule extraction from human evaluation with LLMs and RL; with A. Giachanou, S. Wang (Jun 2025).'
-      - bullet: '**CUCo Spark Grant, €9K** — ReDOSE: circular pharmaceutical industry using AI; with WUR, TU/e, and UMCU collaborators (Jul 2025).'
-      - bullet: '**ENFIELD grant, €14.4K** — European Lighthouse to Manifest Trustworthy and Green AI: user perspectives on explainable AI (Dec 2024).'
-      - bullet: '**Applied Data Science Grant, €7.5K** — reliability of annotations under model predictions and explanations; with P. Mosteiro Romero, A. Giachanou, M. Poesio (Dec 2023).'
+      - bullet: '**Best Oral Presentation**, IOPS Winter Conference 2025, for work on cultural moral alignment in LLMs (Dec 2025).'
+      - bullet: '**Applied Data Science Grant, €5K**: CV Priority Sorter for fair prioritization; with R. A. Bagheri, G. Krempl, J. Sparla (Dec 2025).'
+      - bullet: '**Applied Data Science Grant, €5K**: rule extraction from human evaluation with LLMs and RL; with A. Giachanou, S. Wang (Jun 2025).'
+      - bullet: '**CUCo Spark Grant, €9K**: ReDOSE, circular pharmaceutical industry using AI; with WUR, TU/e, and UMCU collaborators (Jul 2025).'
+      - bullet: '**ENFIELD grant, €14.4K**: user perspectives on explainable AI, European Lighthouse to Manifest Trustworthy and Green AI (Dec 2024).'
+      - bullet: '**Applied Data Science Grant, €7.5K**: reliability of annotations under model predictions and explanations; with P. Mosteiro Romero, A. Giachanou, M. Poesio (Dec 2023).'
       - bullet: '**Admission scholarship**, Explainable AI Summer School, TU Delft (Aug 2022).'
       - bullet: '**Ranked 2nd** among 50+ Industrial Engineering graduate students, University of Tehran (2021).'
       - bullet: '**Best Paper Award**, 2nd National Conference of the Iranian System Dynamics Society (2019).'
       - bullet: '**Ranked 35th** of 10,000+ in the national Iranian MSc entrance exam, Industrial Engineering (2018).'
 
     Teaching & Supervision:
-      - bullet: '**MSc thesis co-supervision, Applied Data Science, Utrecht University** — 2024: M. Meijer, E. Papadopoulou, L. Santos Moitinho de Almeida (with R. A. Bagheri); 2025: H. Brouwer, T. Kozák, M. Jouhar (with A. Giachanou); 2026: A. Vos, G. Verestiuc, T. Rietman (with R. A. Bagheri).'
-      - bullet: '**Practical Assistant**, Transformers Workshop, UMC Utrecht — Python sessions with Dr. Robert A. Bagheri and Prof. Dr. Albert Gatt (Dec 2023).'
+      - bullet: '**MSc thesis co-supervision, Applied Data Science, Utrecht University**. 2024: M. Meijer, E. Papadopoulou, L. Santos Moitinho de Almeida (with R. A. Bagheri); 2025: H. Brouwer, T. Kozák, M. Jouhar (with A. Giachanou); 2026: A. Vos, G. Verestiuc, T. Rietman (with R. A. Bagheri).'
+      - bullet: '**Practical Assistant**, Transformers Workshop, UMC Utrecht: Python sessions with Dr. Robert A. Bagheri and Prof. Dr. Albert Gatt (Dec 2023).'
       - bullet: '**Computer Lab Assistant**, Data Wrangling and Data Analysis, MSc Applied Data Science, Utrecht University (Sep–Oct 2023).'
-      - bullet: '**Lead Teaching Assistant**, Deep Learning Summer School, Neuromatch Academy — international cohort, remote (Aug–Sep 2021).'
+      - bullet: '**Lead Teaching Assistant**, Deep Learning Summer School, Neuromatch Academy, international cohort, remote (Aug–Sep 2021).'
 
     Leadership & Service:
-      - bullet: '**Co-founder, NLP@U Young Scholar Network** — community of PhD candidates, postdocs, and junior NLP researchers across Utrecht University and UMC Utrecht (Nov 2024).'
-      - bullet: '**Communications Chair, BNAIC/BeNeLearn 2024** — Joint International Scientific Conferences on AI and Machine Learning, Utrecht University.'
+      - bullet: '**Co-founder, NLP@U Young Scholar Network**: a community of PhD candidates, postdocs, and junior NLP researchers across Utrecht University and UMC Utrecht (Nov 2024).'
+      - bullet: '**Communications Chair, BNAIC/BeNeLearn 2024**, Joint International Scientific Conferences on AI and Machine Learning, Utrecht University.'
       - bullet: '**LERU Doctoral Summer School representative** for the Faculty of Social and Behavioural Sciences, Utrecht University (2025).'
 
     Professional Development:
       - name: Generative Modeling Summer School, TU Eindhoven
         date: June 2024
-      - name: Oxford Machine Learning Summer School (OxML 2023) — ML x Finance & NLP
+      - name: Oxford Machine Learning Summer School (OxML 2023), ML x Finance & NLP
         date: May – July 2023
-      - name: Explainable AI Summer School, TU Delft — post-hoc interpretability
+      - name: Explainable AI Summer School, TU Delft, post-hoc interpretability
         date: August 2022
       - name: Executive Master in Finance, Sharif University of Technology
         date: Nov 2021 – Nov 2022
