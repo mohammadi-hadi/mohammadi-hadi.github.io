@@ -15,7 +15,7 @@
   <link rel="canonical" href="https://mohammadi.cv/publications/sexism-detection/"/>
   <meta name="twitter:title" content="A Transparent Pipeline for Identifying Sexism in Social Media">
   <meta name="twitter:description" content="An explainable AI approach for detecting sexism in social media with transparent decision-making">
-  <meta name="keywords" content="Sexism Detection, Explainable AI, Social Media, NLP, LIME, SHAP, Hate Speech">
+  <meta name="keywords" content="Sexism Detection, Explainable AI, Social Media, NLP, SHAP, Hate Speech">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>A Transparent Pipeline for Identifying Sexism in Social Media</title>
@@ -584,8 +584,8 @@
       <a href="https://github.com/mohammadi-hadi/Explainable-Sexism-Detection" class="paper-link">
         Code
       </a>
-      <a href="https://www.mdpi.com/2076-3417/14/19/8620" class="paper-link">
-        Journal
+      <a href="https://doi.org/10.5281/zenodo.20091834" class="paper-link" target="_blank">
+        Zenodo
       </a>
       <a href="#citation" class="paper-link">
         Cite
@@ -615,7 +615,7 @@
     <div class="contributions-grid">
       <div class="contribution-item">
         <h3 class="contribution-title">Transparent pipeline</h3>
-        <p class="contribution-desc">A new approach combining multiple BERT architectures with a CNN framework, integrating explainability techniques (LIME, SHAP, attention visualization) for sexism detection.</p>
+        <p class="contribution-desc">A new approach combining multiple BERT architectures with a CNN framework, with SHAP explanations for sexism detection.</p>
       </div>
       <div class="contribution-item">
         <h3 class="contribution-title">Sexism score framework</h3>
@@ -627,7 +627,7 @@
       </div>
       <div class="contribution-item">
         <h3 class="contribution-title">Practical implementation</h3>
-        <p class="contribution-desc">A fully implemented system with code and guidelines for deployment, making our approach accessible to practitioners and researchers.</p>
+        <p class="contribution-desc">Code, notebooks, SHAP token importances and figures are public in the companion repository.</p>
       </div>
     </div>
   </section>
@@ -654,7 +654,7 @@
         <div class="step-number"></div>
         <div class="step-content">
           <h3 class="step-title">Explainability generation</h3>
-          <p class="step-desc">Applying LIME for local explanations and SHAP for global feature importance analysis.</p>
+          <p class="step-desc">Applying SHAP to find the tokens that drive each prediction.</p>
         </div>
       </div>
       <div class="step-item">
@@ -670,29 +670,11 @@
       <h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; color: var(--text-black); margin-bottom: 1.5rem;">Explainability techniques</h3>
       <div class="technique-item">
         <div class="technique-icon">
-          <i class="svg-icon" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="/assets/img/icons.svg#fa-search"/></svg></i>
-        </div>
-        <div class="technique-content">
-          <div class="technique-name">LIME (Local Interpretable Model-agnostic Explanations)</div>
-          <div class="technique-desc">Provides instance-level explanations by approximating the model locally.</div>
-        </div>
-      </div>
-      <div class="technique-item">
-        <div class="technique-icon">
           <i class="svg-icon" aria-hidden="true"><svg viewBox="0 0 640 512"><use href="/assets/img/icons.svg#fa-balance-scale"/></svg></i>
         </div>
         <div class="technique-content">
           <div class="technique-name">SHAP (SHapley Additive exPlanations)</div>
           <div class="technique-desc">Offers both local and global explanations based on game theory principles.</div>
-        </div>
-      </div>
-      <div class="technique-item">
-        <div class="technique-icon">
-          <i class="svg-icon" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="/assets/img/icons.svg#fa-eye"/></svg></i>
-        </div>
-        <div class="technique-content">
-          <div class="technique-name">Attention visualization</div>
-          <div class="technique-desc">For transformer-based models, we visualize attention weights to understand model focus.</div>
         </div>
       </div>
     </div>
@@ -707,7 +689,6 @@
         <li>SHAP values demonstrate clear correlation between Sexism Scores and model performance</li>
         <li>Texts with higher Sexism Scores are more reliably identified as sexist, validating the explainability-driven approach</li>
         <li>The pipeline provides interpretable explanations alongside predictions, moving beyond binary classification</li>
-        <li>Combining multiple explainability techniques (LIME, SHAP, attention visualization) provides complementary insights into model behavior</li>
       </ul>
     </div>
   </section>
@@ -724,21 +705,15 @@
       </div>
       <div class="resource-item">
         <div class="resource-icon">
-          <i class="svg-icon" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="/assets/img/icons.svg#fa-brain"/></svg></i>
-        </div>
-        <div class="resource-text">Pre-trained models for immediate use</div>
-      </div>
-      <div class="resource-item">
-        <div class="resource-icon">
           <i class="svg-icon" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="/assets/img/icons.svg#fa-book"/></svg></i>
         </div>
-        <div class="resource-text">Jupyter notebooks with examples and tutorials</div>
+        <div class="resource-text">Analysis notebooks (notebooks/)</div>
       </div>
       <div class="resource-item">
         <div class="resource-icon">
           <i class="svg-icon" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="/assets/img/icons.svg#fa-flask"/></svg></i>
         </div>
-        <div class="resource-text">Scripts for reproducing all experimental results</div>
+        <div class="resource-text">SHAP token importances and figures (data/, figures/)</div>
       </div>
     </div>
     <a href="https://github.com/mohammadi-hadi/Explainable-Sexism-Detection" class="github-link">
