@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Explainability in Practice: A Survey of Explainable NLP</title>
-  <meta name="description" content="A comprehensive survey examining the current state of explainable NLP across various domains">
+  <meta name="description" content="A survey of explainable NLP as it is deployed in seven domains, with a two-tier evaluation protocol for explanations.">
   <meta property="og:title" content="Explainability in Practice: A Survey of Explainable NLP">
-  <meta property="og:description" content="A comprehensive survey examining the current state of explainable NLP across various domains">
+  <meta property="og:description" content="A survey of explainable NLP as it is deployed in seven domains, with a two-tier evaluation protocol for explanations.">
   <meta property="og:url" content="https://mohammadi.cv/publications/explainability-survey/">
   <meta property="og:image" content="https://mohammadi.cv/assets/img/papers/explainability-survey.png">
   <meta property="og:image:width" content="1200">
@@ -412,13 +412,7 @@
       <h2 class="section-title">Abstract</h2>
       <div class="abstract-text">
         <p>
-          The rapid advancement of Natural Language Processing (NLP) models, particularly advanced models like GPT and BERT, has led to their widespread adoption in critical decision-making across healthcare, finance, and customer relationship management. However, the black-box nature of these advanced NLP models has created an urgent need for transparency and trustworthiness.
-        </p>
-        <p>
-          This survey examines how explainable NLP (XNLP) can be deployed in real-world contexts while addressing domain-specific challenges. We focus on underexplored areas including real-world applicability, evaluation metrics, and human interaction in model assessment.
-        </p>
-        <p>
-          Our work aims to bridge knowledge gaps in XNLP literature through domain-specific exploration, addressing practical deployment challenges, and suggesting future research directions for broader XNLP application.
+          Natural Language Processing (NLP) is now embedded in critical sectors including healthcare, finance, and customer relationship management, where models such as GPT-4o, Gemini, and BERT increasingly inform decisions. The black-box nature of these models has created an urgent need for transparency. This review examines explainable NLP (XNLP) as it is actually deployed, working through seven application domains: medicine, finance, systematic reviews, customer relationship management, chatbots, social and behavioral science, and human resources. For each domain, we ask what kind of explanation the setting needs, which methods are used there, and how they are evaluated. A structured cross-domain synthesis then contrasts how those requirements diverge. We compare the main explanation method families on scope, evidence of faithfulness, and computational cost. We also propose a two-tier evaluation protocol that separates a shared technical core of metrics from the domain-specific validation layer through which those metrics have to be read. The review also addresses areas that remain underrepresented in the XNLP literature, including real-world applicability, the gap between fidelity and faithfulness, and the role of human judgment in assessing explanations. It closes with research directions, among them personalized explanations, human-in-the-loop evaluation, and mechanistic interpretability for large language models.
         </p>
       </div>
     </section>
@@ -435,8 +429,8 @@
           <p class="contribution-desc">Focus on practical deployment challenges and how XNLP methods can be effectively implemented in real-world contexts.</p>
         </div>
         <div class="contribution-item">
-          <h3 class="contribution-title">Evaluation metrics</h3>
-          <p class="contribution-desc">Analysis of underexplored areas in evaluation metrics for explainable NLP systems.</p>
+          <h3 class="contribution-title">Two-tier evaluation protocol</h3>
+          <p class="contribution-desc">A shared technical core of metrics, read through a domain-specific validation layer.</p>
         </div>
         <div class="contribution-item">
           <h3 class="contribution-title">Future directions</h3>
@@ -450,18 +444,31 @@
       <div class="domains-grid">
         <div class="domain-item">
           <div class="domain-icon"><i class="svg-icon" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="/assets/img/icons.svg#fa-heartbeat"/></svg></i></div>
-          <div class="domain-name">Healthcare</div>
-          <div class="domain-desc">Clinical decision support and medical diagnosis</div>
+          <div class="domain-name">Medicine</div>
         </div>
         <div class="domain-item">
           <div class="domain-icon"><i class="svg-icon" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="/assets/img/icons.svg#fa-chart-line"/></svg></i></div>
           <div class="domain-name">Finance</div>
-          <div class="domain-desc">Risk assessment and fraud detection</div>
+        </div>
+        <div class="domain-item">
+          <div class="domain-icon"><i class="svg-icon" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="/assets/img/icons.svg#fa-search"/></svg></i></div>
+          <div class="domain-name">Systematic reviews</div>
         </div>
         <div class="domain-item">
           <div class="domain-icon"><i class="svg-icon" aria-hidden="true"><svg viewBox="0 0 640 512"><use href="/assets/img/icons.svg#fa-users"/></svg></i></div>
-          <div class="domain-name">Customer management</div>
-          <div class="domain-desc">Sentiment analysis and service optimization</div>
+          <div class="domain-name">Customer relationship management</div>
+        </div>
+        <div class="domain-item">
+          <div class="domain-icon"><i class="svg-icon" aria-hidden="true"><svg viewBox="0 0 384 512"><use href="/assets/img/icons.svg#fa-lightbulb"/></svg></i></div>
+          <div class="domain-name">Chatbots</div>
+        </div>
+        <div class="domain-item">
+          <div class="domain-icon"><i class="svg-icon" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="/assets/img/icons.svg#fa-brain"/></svg></i></div>
+          <div class="domain-name">Social and behavioral science</div>
+        </div>
+        <div class="domain-item">
+          <div class="domain-icon"><i class="svg-icon" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="/assets/img/icons.svg#fa-university"/></svg></i></div>
+          <div class="domain-name">Human resources</div>
         </div>
       </div>
     </section>
