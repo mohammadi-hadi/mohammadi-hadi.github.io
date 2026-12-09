@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-06T07:47:10+00:00",
+  "fetched_at": "2026-12-09T07:47:06+00:00",
   "citations": 192,
   "h_index": 9,
   "i10_index": 8,
@@ -54,7 +54,7 @@
       "year": 2024,
       "cited_by": 8
     },
-    "trajectory-judge-what-outcome-only-llm-judges-miss-on-agent-": {
+    "trajectory-judge": {
       "title": "trajectory-judge: What outcome-only LLM judges miss on agent trajectories",
       "year": 2026,
       "cited_by": 7
@@ -79,7 +79,7 @@
       "year": 2024,
       "cited_by": 3
     },
-    "let-me-explain-explainable-nlp-for-understanding-large-langu": {
+    "thesis": {
       "title": "Let Me Explain! Explainable NLP for Understanding Large Language Models",
       "year": 2026,
       "cited_by": 2
@@ -109,12 +109,12 @@
       "year": 2026,
       "cited_by": 0
     },
-    "learning-sexism-detection-using-multi-agent-perspectivist-pr": {
+    "map-po": {
       "title": "Learning Sexism Detection Using Multi-Agent Perspectivist Preference Optimization",
       "year": 2026,
       "cited_by": 0
     },
-    "reliability-aware-sexism-detection-combining-dpo-with-annota": {
+    "ra-dpo": {
       "title": "Reliability-Aware Sexism Detection: Combining DPO with Annotator Agreement and Token-Level Confidence Scoring",
       "year": 2026,
       "cited_by": 0
