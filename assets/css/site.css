@@ -129,6 +129,21 @@ h3[id] {
   overflow-wrap: anywhere;
 }
 
+/* Two or more plain paragraphs in a section run as two columns on wide
+   screens, so they span the same width as the cards and grids around them
+   while each line stays short enough to read. */
+@media (min-width: 900px) {
+  .section .container > .prose:has(> p + p):not(:has(> :not(p))) {
+    max-width: none;
+    columns: 2;
+    column-gap: var(--space-6);
+  }
+
+  .section .container > .prose:has(> p + p):not(:has(> :not(p))) > p {
+    break-inside: avoid;
+  }
+}
+
 .split-2 > *,
 .contact-grid > *,
 .hero-grid > * {
