@@ -6,14 +6,14 @@
     <description>Field notes on building and evaluating production LLM systems, and open guides for people studying AI and data science.</description>
     <language>en</language>
     <copyright>CC BY-SA 4.0, Hadi Mohammadi</copyright>
-    <lastBuildDate>Mon, 07 Dec 2026 16:18:37 +0100</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 12:40:32 +0100</lastBuildDate>
     <atom:link href="https://mohammadi.cv/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>How we check what AI systems do: notes from NeurIPS 2026</title>
       <link>https://mohammadi.cv/blog/neurips-2026-notes/</link>
       <guid isPermaLink="true">https://mohammadi.cv/blog/neurips-2026-notes/</guid>
       <pubDate>Mon, 07 Dec 2026 16:18:37 +0100</pubDate>
-      <description>Notes from NeurIPS 2026 in Sydney, one section per day: what an imperfect monitor teaches the agent it watches, why a stable leaderboard can rest on thin evidence, and what a formal guarantee for an LLM covers.</description>
+      <description>Notes from NeurIPS 2026 in Sydney, one section per day: what an imperfect monitor teaches the agent it watches, why a stable leaderboard can rest on thin evidence, what a formal guarantee for an LLM covers, and why a stack of LLM checks can fail all at once.</description>
       <category>Field notes</category>
     </item>
     <item>

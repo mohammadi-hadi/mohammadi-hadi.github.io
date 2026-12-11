@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
   <title>How we check what AI systems do: notes from NeurIPS 2026 — Hadi Mohammadi</title>
-  <meta name="description" content="Notes from NeurIPS 2026 in Sydney, one section per day: what an imperfect monitor teaches the agent it watches, why a stable leaderboard can rest on thin evidence, and what a formal guarantee for an LLM covers.">
+  <meta name="description" content="Notes from NeurIPS 2026 in Sydney, one section per day: what an imperfect monitor teaches the agent it watches, why a stable leaderboard can rest on thin evidence, what a formal guarantee for an LLM covers, and why a stack of LLM checks can fail all at once.">
   <link rel="canonical" href="https://mohammadi.cv/blog/neurips-2026-notes/">
   <meta name="author" content="Hadi Mohammadi">
   <meta property="og:title" content="How we check what AI systems do: notes from NeurIPS 2026">
-  <meta property="og:description" content="Notes from NeurIPS 2026 in Sydney, one section per day: what an imperfect monitor teaches the agent it watches, why a stable leaderboard can rest on thin evidence, and what a formal guarantee for an LLM covers.">
+  <meta property="og:description" content="Notes from NeurIPS 2026 in Sydney, one section per day: what an imperfect monitor teaches the agent it watches, why a stable leaderboard can rest on thin evidence, what a formal guarantee for an LLM covers, and why a stack of LLM checks can fail all at once.">
   <meta property="og:url" content="https://mohammadi.cv/blog/neurips-2026-notes/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Hadi Mohammadi">
@@ -20,7 +20,7 @@
   <meta property="article:section" content="Field notes">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How we check what AI systems do: notes from NeurIPS 2026">
-  <meta name="twitter:description" content="Notes from NeurIPS 2026 in Sydney, one section per day: what an imperfect monitor teaches the agent it watches, why a stable leaderboard can rest on thin evidence, and what a formal guarantee for an LLM covers.">
+  <meta name="twitter:description" content="Notes from NeurIPS 2026 in Sydney, one section per day: what an imperfect monitor teaches the agent it watches, why a stable leaderboard can rest on thin evidence, what a formal guarantee for an LLM covers, and why a stack of LLM checks can fail all at once.">
   <meta name="twitter:image" content="https://mohammadi.cv/assets/img/blog/neurips-2026-notes.png">
   <link rel="icon" href="/assets/img/favicon.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -52,12 +52,12 @@
         "url": "https://mohammadi.cv/blog/neurips-2026-notes/",
         "mainEntityOfPage": "https://mohammadi.cv/blog/neurips-2026-notes/",
         "headline": "How we check what AI systems do: notes from NeurIPS 2026",
-        "description": "Notes from NeurIPS 2026 in Sydney, one section per day: what an imperfect monitor teaches the agent it watches, why a stable leaderboard can rest on thin evidence, and what a formal guarantee for an LLM covers.",
+        "description": "Notes from NeurIPS 2026 in Sydney, one section per day: what an imperfect monitor teaches the agent it watches, why a stable leaderboard can rest on thin evidence, what a formal guarantee for an LLM covers, and why a stack of LLM checks can fail all at once.",
         "datePublished": "2026-12-07T16:18:37+01:00",
-        "dateModified": "2026-12-07T16:18:37+01:00",
+        "dateModified": "2026-12-11T12:40:25+01:00",
         "inLanguage": "en",
-        "wordCount": 2514,
-        "keywords": "NeurIPS 2026, AI evaluation, reward hacking, AI safety, LLM-as-judge, agent evaluation, benchmark robustness, leaderboards, formal verification",
+        "wordCount": 3880,
+        "keywords": "NeurIPS 2026, AI evaluation, reward hacking, AI safety, LLM-as-judge, agent evaluation, benchmark robustness, leaderboards, formal verification, agent security, prompt injection, privacy",
         "isAccessibleForFree": true,
         "author": { "@id": "https://mohammadi.cv/#person" },
         "publisher": { "@id": "https://mohammadi.cv/#person" },
@@ -110,7 +110,7 @@
           <p class="post-crumbs"><a href="/blog/">Blog</a><span class="sep">/</span><a href="/blog/#field-notes">Field notes</a></p>
           <h1>How we check what AI systems do: notes from NeurIPS 2026</h1>
           <p class="post-dek">My notes from the sessions I attend at NeurIPS 2026 in Sydney, one section per day. Most of them come back to how we check an AI system, and what the check cannot see.</p>
-          <p class="post-byline"><span>10 min read</span></p>
+          <p class="post-byline"><span>16 min read</span></p>
         </div>
       </header>
 
@@ -210,6 +210,54 @@
           <p>The second part turned to statistical certification, which also works on closed models. You run n independent trials on a specified prompt distribution, count the k successes, and turn them into an interval for the risk at a confidence level you choose. The interval holds only over that distribution, so it has to be fully specified and sampled i.i.d., which a fixed dataset assumed to be i.i.d. does not give you. The model and any helper functions must also stay stateless and unchanged across runs.</p>
 
           <p>When the property is checked by an LLM judge, the certificate inherits the judge’s error rate, so certifying a model needs a judge whose accuracy is known. Estimating that accuracy without gold labels is what I am working on next. The prefix query is also step-level checking with a proof behind it. A judge that reads only the final reply would score the apology and miss the leak.</p>
+
+          <h2 id="wednesday">Wednesday 9 December: a stack of LLM checks can fail all at once</h2>
+
+          <p>On Wednesday afternoon I went to Orals 2C, Security, Privacy &amp; Model Protection, in Grand Ballroom B2–B3. Notes on three of its talks. Two of them turned out to be about checks that sit outside a model, and one about checks made of models.</p>
+
+          <h3 id="agent-security">Agent Security is a Systems Problem</h3>
+
+          <p><small>Position paper by Mihai Christodorescu, Earlence Fernandes, Somesh Jha and eleven co-authors (Google, UC San Diego, UW–Madison, Gray Swan AI, Embrace The Red, UT Austin, NVIDIA). <a href="https://neurips.cc/virtual/2026/oral/176365">Session page</a>. Paper: <a href="https://arxiv.org/abs/2605.18991">Agent Security is a Systems Problem</a>.</small></p>
+
+          <figure class="post-figure">
+            <a class="figure-link" href="wednesday-agent-security-position.jpg"><img src="wednesday-agent-security-position.jpg" alt="A speaker at a lectern on the right of a dark stage at ICC Sydney. The slide above reads Our position: Treat the model as untrusted. Enforce security invariants at the system level. Under it are three steps: analyze 11 real-world attacks, apply established security principles, identify open research problems." width="1600" height="1200" loading="lazy"></a>
+            <figcaption>The position slide of Agent Security is a Systems Problem, in Grand Ballroom B2–B3.</figcaption>
+          </figure>
+
+          <p>The position fits on one slide: treat the model as an untrusted component and enforce security in the system around it. The model still reasons and plans. Every request it makes to read a file, open a connection or write to its own memory crosses a boundary into a trusted computing base, where a reference monitor checks it against a written policy and blocks what the policy forbids, whatever the model’s reason for asking. The speaker’s case was practical. Whether the guardrails were missing, an attacker tricked the model, or the agent chased reward on its own, what can be audited reliably is the system it ran in.</p>
+
+          <p>The paper maps eleven real attacks on deployed agents to five principles from systems security: least privilege, tamper resistance of the trusted computing base, complete mediation, secure information flow, and the human weak link. The example in the talk was SpAIware, Johann Rehberger’s 2024 attack on the ChatGPT app for macOS. A web page planted an instruction in the app’s long-term memory, and in later chats the app rendered an image whose URL carried the user’s messages to the attacker’s server, with no click needed. Call it a prompt injection and the fix is a better-trained model. The paper reads it as three broken principles: text from a web page could change trusted memory, the app could contact any server during any task, and private messages could flow to an outside party. On the human weak link, the speaker added that an agent asking for approval often enough teaches its user to click yes, so an approval prompt should not be what enforces security in real time.</p>
+
+          <p>Three problems stay open in their account: keeping instructions apart from data while an agent keeps reading new data, turning a user’s intent into a formal policy whose correctness can be checked, and tracking information through models and tools, where anything private that enters the context should mark everything the model writes after it. Christodorescu and Fernandes are among the organisers of a new USENIX conference on secure agentic AI systems, <a href="https://www.usenix.org/conference/sais27">SAIS ’27</a>, in June 2027.</p>
+
+          <p>A judge that reads an agent’s steps sits on the model side of that boundary. It reads the same web pages and tool outputs the agent read, so whatever injected the agent can try its luck with the judge as well. I still think step-level judging is the right way to measure how often an agent goes wrong, though a judge reports after the action and the paper’s monitor decides before it runs. The parts of a rubric that can be written down as rules, like which tools a task may call and where its data may go, belong in a policy the system enforces. The judge is for the rest.</p>
+
+          <h3 id="cliopatra">CLIOPATRA: Extracting Private Information from LLM Insights</h3>
+
+          <p><small>Oral by Meenatchi Sundaram Muthu Selva Annamalai (University College London), with Emiliano De Cristofaro (UC Riverside) and Peter Kairouz (Google Research). <a href="https://neurips.cc/virtual/2026/oral/152544">Session page</a>. Paper: <a href="https://arxiv.org/abs/2603.09781">CLIOPATRA</a>.</small></p>
+
+          <figure class="post-figure">
+            <a class="figure-link" href="wednesday-cliopatra-threat-model.jpg"><img src="wednesday-cliopatra-threat-model.jpg" alt="A slide titled CLIOPATRA: Threat Model. The adversary can create a few accounts, insert chats and read published summaries; knows Clio's design, models and parameters, the target's age, gender and one symptom, and a candidate disease list; and wants the target's disease. A speech bubble from the target user reads: My 55-year-old mother is experiencing bone pain, history of vitamin D deficiency. The speaker stands at a lectern in the lower right." width="1600" height="1200" loading="lazy"></a>
+            <figcaption>The threat model of CLIOPATRA.</figcaption>
+          </figure>
+
+          <p>Insight systems summarise millions of chatbot conversations into topics, so a provider can learn how people use its models without anyone reading the chats. Anthropic’s Clio is the best known, and OpenAI, Google and Microsoft run similar analyses. Clio’s privacy rests on layers. An LLM writes a short description of each chat and is told to leave out personal details. Similar chats are clustered and small clusters dropped. A second LLM summarises each cluster, and a third audits the summaries and removes any that are too specific. Each layer is weak on its own; the argument is that they will not all fail at once.</p>
+
+          <p>CLIOPATRA makes them fail at once. The authors ran it on a local copy of the Clio algorithm, not on Anthropic’s live system, and reported it to Anthropic. The attacker knows a target’s age, gender and one symptom, and wants the disease. From a few accounts they insert about fifty slightly varied chats built around those details, so that the poisons land in the target’s cluster. Nested prompt injections inside them stop the first LLM from rewriting them and tell the summariser to include the medical history. Then the attacker reads the published summaries, and when none matches, makes no guess at all. That restraint is why the guesses it does make are almost always right. With Qwen models in the pipeline, up to 65% of target diseases came out at close to 100% precision, against 22% for an LLM guessing from age, gender and symptom alone. Claude models were the hardest to break and still gave away about one disease in six, with no wrong guesses.</p>
+
+          <p>The number I keep coming back to is the auditor’s. Of 163 summaries that leaked a disease, Clio’s LLM auditor flagged none and gave more than half of them its best privacy score. Differential privacy, which Clio does not use, stopped far more of the attack than the auditor did, even at deliberately weak settings, though it costs utility.</p>
+
+          <p>That auditor is an LLM judge with a privacy rubric, confidently wrong on the very outputs an attacker shaped to get past it. It is the selection effect from Sunday’s keynote discussion with an adversary doing the selecting. The layers also share a failure mode: each is an LLM reading text the attacker wrote, so their errors are not independent and the arithmetic of defence in depth does not apply. Monday’s point about judges that agree because they share a blind spot is the same lesson. Before I count several judges’ votes, I want to know what they have in common.</p>
+
+          <h3 id="catch-only-one">Catch-Only-One: Non-Transferable Examples for Model-Specific Authorization</h3>
+
+          <p><small>Oral; paper by Zihan Wang, Ethan (Zhiyong) Ma and six co-authors (University of Queensland, CSIRO, City University of Hong Kong, Adelaide University, RMIT, Monash). <a href="https://neurips.cc/virtual/2026/oral/151015">Session page</a>. Paper: <a href="https://arxiv.org/abs/2510.10982">Catch-Only-One</a>; <a href="https://trusted-system-lab.github.io/model-specificity/">project page</a>.</small></p>
+
+          <p>Share a photo with one model, and any model that gets a copy can use it for anything: profiling you, finding you in other photos, a deepfake. Usage policies are words, encryption has to come off before a model can read the data, and a watermark traces a copy without stopping its use. This paper changes the data so that only one chosen model can use it. The idea is the mirror image of an adversarial example, which nudges an input along a direction the model is very sensitive to. Here the input is pushed hard along directions the chosen model hardly responds to, found with one singular value decomposition of its first layer. In ViT-B, 107 of 768 input directions carry 99% of that layer’s energy, which leaves a large subspace the model barely sees. Every input gets a fresh random push inside it. A model with different weights is sensitive to some of those directions, and for it the image turns to noise.</p>
+
+          <p>On ImageNet the chosen model mostly keeps its clean accuracy: ResNet-50 goes from 80.3% to 80.2%, with SwinV2-T the exception at 80.9% to 71.7%. The other models fall to between 0 and 13%, and a model with the same architecture but different weights to at most 1.2%. Among vision-language models, InternVL3-1B goes from 72.7% to 72.6% on MMBench while Qwen2.5-VL-3B drops from 78.8% to 18.3%. In the CIFAR-10 tests, attackers that fine-tune every weight on recoded data stay near chance. Recoding takes about a tenth of a millisecond per image, after a single decomposition per model.</p>
+
+          <p>The paper is about access control, and it holds a lesson for evaluation. Five ImageNet models with similar clean accuracy read the same recoded image in completely different ways, because each one ignores a different subspace. Agreement between models on the test distribution says little about how they behave just off it. I would expect the same of two judges that agree on a meta-evaluation set.</p>
         </div>
       </div>
 
