@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-12T07:47:11+00:00",
-  "citations": 193,
+  "fetched_at": "2026-12-14T07:47:09+00:00",
+  "citations": 194,
   "h_index": 9,
   "i10_index": 8,
   "publications": {
@@ -72,7 +72,7 @@
     "cultural-moral-judgments": {
       "title": "Exploring Cultural Variations in Moral Judgments with Large Language Models",
       "year": 2026,
-      "cited_by": 4
+      "cited_by": 5
     },
     "financial-fraud-detection": {
       "title": "Novel Approaches in Financial Fraud Detection: Hybrid Machine Learning and Uncertainty-Based Deep Learning",
