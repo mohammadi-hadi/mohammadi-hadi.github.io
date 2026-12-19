@@ -1,13 +1,13 @@
 {
-  "fetched_at": "2026-12-14T07:47:09+00:00",
-  "citations": 194,
+  "fetched_at": "2026-12-19T07:47:07+00:00",
+  "citations": 195,
   "h_index": 9,
   "i10_index": 8,
   "publications": {
     "explainability-survey": {
       "title": "Explainability in practice: A survey of explainable nlp across various domains",
       "year": 2025,
-      "cited_by": 36
+      "cited_by": 37
     },
     "sexism-detection": {
       "title": "A transparent pipeline for identifying sexism in social media: Combining explainability with model prediction",
