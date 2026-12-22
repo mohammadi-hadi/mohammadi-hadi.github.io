@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-21T07:47:07+00:00",
-  "citations": 196,
+  "fetched_at": "2026-12-22T07:47:07+00:00",
+  "citations": 199,
   "h_index": 9,
   "i10_index": 8,
   "publications": {
@@ -42,7 +42,7 @@
     "llm-annotation-reliability": {
       "title": "Assessing the reliability of llms annotations in the context of demographic bias and model explanation",
       "year": 2025,
-      "cited_by": 11
+      "cited_by": 12
     },
     "mirrors-cultural-divergence": {
       "title": "LLMs as mirrors of societal moral standards: reflection of cultural divergence and agreement across ethical topics",
@@ -64,25 +64,25 @@
       "year": 2025,
       "cited_by": 7
     },
+    "cultural-moral-judgments": {
+      "title": "Exploring Cultural Variations in Moral Judgments with Large Language Models",
+      "year": 2026,
+      "cited_by": 6
+    },
     "ai-text-undetectability": {
       "title": "Explainability-based token replacement on LLM-generated text",
       "year": 2025,
       "cited_by": 6
     },
-    "cultural-moral-judgments": {
-      "title": "Exploring Cultural Variations in Moral Judgments with Large Language Models",
+    "thesis": {
+      "title": "Let Me Explain! Explainable NLP for Understanding Large Language Models",
       "year": 2026,
-      "cited_by": 5
+      "cited_by": 3
     },
     "financial-fraud-detection": {
       "title": "Novel Approaches in Financial Fraud Detection: Hybrid Machine Learning and Uncertainty-Based Deep Learning",
       "year": 2024,
       "cited_by": 3
-    },
-    "thesis": {
-      "title": "Let Me Explain! Explainable NLP for Understanding Large Language Models",
-      "year": 2026,
-      "cited_by": 2
     },
     "code-for-towards-robust-online-sexism-detection-a-multi-mode": {
       "title": "Code for\" Towards Robust Online Sexism Detection: A Multi-Model Approach with BERT, XLM-RoBERTa, and DistilBERT for EXIST 2023 Tasks\"",
@@ -106,6 +106,11 @@
     },
     "translating-in-style-an-open-weight-alternative-to-gpt-4-for": {
       "title": "Translating in style: An open-weight alternative to GPT-4 for culturally aligned machine translation",
+      "year": 2026,
+      "cited_by": 0
+    },
+    "judging-without-gold-gold-free-estimation-of-llm-judge-accur": {
+      "title": "Judging Without Gold: Gold-Free Estimation of LLM-Judge Accuracy and Its Failure Modes",
       "year": 2026,
       "cited_by": 0
     },
