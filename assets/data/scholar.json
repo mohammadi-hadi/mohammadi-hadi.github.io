@@ -1,8 +1,8 @@
 {
-  "fetched_at": "2026-12-22T07:47:07+00:00",
-  "citations": 199,
+  "fetched_at": "2026-12-28T07:47:12+00:00",
+  "citations": 203,
   "h_index": 9,
-  "i10_index": 8,
+  "i10_index": 9,
   "publications": {
     "explainability-survey": {
       "title": "Explainability in practice: A survey of explainable nlp across various domains",
@@ -27,12 +27,12 @@
     "evalmoraal": {
       "title": "EvalMORAAL: Interpretable Chain-of-Thought and LLM-as-Judge evaluation for moral alignment in large language models",
       "year": 2026,
-      "cited_by": 13
+      "cited_by": 14
     },
     "morality-across-cultures": {
       "title": "Do Large Language Models Understand Morality Across Cultures?",
       "year": 2025,
-      "cited_by": 13
+      "cited_by": 14
     },
     "home-health-care": {
       "title": "Home health care problem with synchronization visits and considering samples transferring time: a case study in tehran, Iran",
@@ -47,16 +47,16 @@
     "mirrors-cultural-divergence": {
       "title": "LLMs as mirrors of societal moral standards: reflection of cultural divergence and agreement across ethical topics",
       "year": 2024,
+      "cited_by": 10
+    },
+    "mirrors-societal-moral-standards": {
+      "title": "Large language models as mirrors of societal moral standards",
+      "year": 2024,
       "cited_by": 9
     },
     "trajectory-judge": {
       "title": "trajectory-judge: What outcome-only LLM judges miss on agent trajectories",
       "year": 2026,
-      "cited_by": 8
-    },
-    "mirrors-societal-moral-standards": {
-      "title": "Large language models as mirrors of societal moral standards",
-      "year": 2024,
       "cited_by": 8
     },
     "grpo-dpo-cot": {
