@@ -209,7 +209,7 @@
 
           <p>The second part turned to statistical certification, which also works on closed models. You run n independent trials on a specified prompt distribution, count the k successes, and turn them into an interval for the risk at a confidence level you choose. The interval holds only over that distribution, so it has to be fully specified and sampled i.i.d., which a fixed dataset assumed to be i.i.d. does not give you. The model and any helper functions must also stay stateless and unchanged across runs.</p>
 
-          <p>When the property is checked by an LLM judge, the certificate inherits the judge’s error rate, so certifying a model needs a judge whose accuracy is known. Estimating that accuracy without gold labels is what I am working on next. The prefix query is also step-level checking with a proof behind it. A judge that reads only the final reply would score the apology and miss the leak.</p>
+          <p>When the property is checked by an LLM judge, the certificate inherits the judge’s error rate, so certifying a model needs a judge whose accuracy is known. Estimating that accuracy without gold labels is the subject of my preprint <a href="https://arxiv.org/abs/2612.28080">Judging Without Gold</a>. The prefix query is also step-level checking with a proof behind it. A judge that reads only the final reply would score the apology and miss the leak.</p>
 
           <h2 id="wednesday">Wednesday 9 December: a stack of LLM checks can fail all at once</h2>
 
