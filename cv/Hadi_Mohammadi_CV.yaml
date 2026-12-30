@@ -136,7 +136,7 @@ cv:
 
     Open Source:
       - bullet: '**[evalstack](https://github.com/mohammadi-hadi/evalstack)**: eleven Python libraries on PyPI that check how LLM evaluation goes wrong (judge bias, label reliability, calibration, leaderboards, experiments), each with tests and a DOI.'
-      - bullet: '**[trajectory-judge](https://github.com/mohammadi-hadi/trajectory-judge)**: a testbed for LLM judges on agent runs. Told to check each step, one judge flags all 200 faults that leave the reply unchanged and none of the 100 clean runs; reading only the reply, the same model cannot tell a faulty run from its correct twin.'
+      - bullet: '**[trajectory-judge](https://github.com/mohammadi-hadi/trajectory-judge)**: a testbed for LLM judges on agent runs. Told to check each step, one judge flags all 200 faults that leave the reply unchanged and none of the 100 clean runs; reading only the reply, the same model cannot tell these faulty runs from their correct twins.'
       - bullet: '**[judgepanel](https://github.com/mohammadi-hadi/judgepanel)**: estimates how accurate LLM judges are without gold labels.'
 
     Selected Publications:
