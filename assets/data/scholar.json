@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-28T07:47:12+00:00",
-  "citations": 203,
+  "fetched_at": "2026-12-30T07:47:11+00:00",
+  "citations": 204,
   "h_index": 9,
   "i10_index": 9,
   "publications": {
@@ -49,15 +49,15 @@
       "year": 2024,
       "cited_by": 10
     },
+    "trajectory-judge": {
+      "title": "trajectory-judge: What outcome-only LLM judges miss on agent trajectories",
+      "year": 2026,
+      "cited_by": 9
+    },
     "mirrors-societal-moral-standards": {
       "title": "Large language models as mirrors of societal moral standards",
       "year": 2024,
       "cited_by": 9
-    },
-    "trajectory-judge": {
-      "title": "trajectory-judge: What outcome-only LLM judges miss on agent trajectories",
-      "year": 2026,
-      "cited_by": 8
     },
     "grpo-dpo-cot": {
       "title": "Evaluating grpo and dpo for faithful chain-of-thought reasoning in llms",
