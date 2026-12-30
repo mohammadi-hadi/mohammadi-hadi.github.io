@@ -194,43 +194,6 @@
     .abstract-text p { margin-bottom: 1.25rem; }
     .abstract-text p:last-child { margin-bottom: 0; }
 
-    .framework-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2rem;
-    }
-
-    .framework-item {
-      padding: 1.5rem;
-      background: var(--bg-subtle);
-      border-left: 3px solid var(--rule);
-    }
-
-    .framework-title {
-      font-family: 'Source Serif 4', Georgia, serif;
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-      color: var(--text-black);
-    }
-
-    .framework-list { list-style: none; }
-
-    .framework-list li {
-      padding: 0.35rem 0;
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 0.5rem;
-    }
-
-    .framework-list li::before {
-      content: '\2022';
-      color: var(--text-black);
-      font-weight: bold;
-    }
-
     .methodology-steps { counter-reset: step; }
 
     .method-step {
@@ -397,7 +360,7 @@
       .paper-header { padding: 2rem 1.5rem 2rem; }
       .paper-title { font-size: 1.75rem; }
       .content { padding: 0 1.5rem; }
-      .framework-grid, .results-grid, .model-comparison { grid-template-columns: 1fr; }
+      .results-grid, .model-comparison { grid-template-columns: 1fr; }
     }
   </style>
   <script type="application/ld+json">
@@ -447,7 +410,6 @@
       </a>
       <div class="nav-links">
         <a href="#abstract">Abstract</a>
-        <a href="#framework">Framework</a>
         <a href="#methodology">Methodology</a>
         <a href="#results">Results</a>
         <a href="#citation">Citation</a>
@@ -499,32 +461,6 @@
       </div>
     </section>
 
-    <section id="framework" class="section">
-      <h2 class="section-title">Theoretical framework</h2>
-      <div class="framework-grid">
-        <div class="framework-item">
-          <h3 class="framework-title">Hofstede’s cultural dimensions</h3>
-          <ul class="framework-list">
-            <li>Power Distance</li>
-            <li>Individualism vs. Collectivism</li>
-            <li>Uncertainty Avoidance</li>
-            <li>Masculinity vs. Femininity</li>
-            <li>Long-Term vs. Short-Term Orientation</li>
-          </ul>
-        </div>
-        <div class="framework-item">
-          <h3 class="framework-title">Moral Foundations Theory</h3>
-          <ul class="framework-list">
-            <li>Care/Harm</li>
-            <li>Fairness/Cheating</li>
-            <li>Loyalty/Betrayal</li>
-            <li>Authority/Subversion</li>
-            <li>Sanctity/Degradation</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
     <section id="methodology" class="section">
       <h2 class="section-title">Methodology</h2>
       <div class="methodology-steps">
@@ -545,8 +481,8 @@
         <div class="method-step">
           <div class="step-number"></div>
           <div class="step-content">
-            <h3>Log-probability elicitation</h3>
-            <p>Each model’s judgement is read from the log-probabilities it assigns to the survey response options, so no human annotation step is involved.</p>
+            <h3>How a score is read</h3>
+            <p>For the open models, the score is the difference in log-probability between a morally approving and a disapproving version of the same statement, averaged over five pairs of words. The proprietary chat models, such as GPT-4o and GPT-4o-mini, were asked for a rating from &minus;1 to +1, because their API does not give these probabilities. No human annotation step is involved.</p>
           </div>
         </div>
         <div class="method-step">
@@ -583,11 +519,11 @@
         </div>
         <div class="model-card">
           <div class="model-name">Instruction-tuned models</div>
-          <div class="model-desc">GPT-4o, GPT-4o-mini, Gemma-2-9b-it and Llama-3.3-70B-Instruct reach substantially higher positive correlations.</div>
+          <div class="model-desc">GPT-3.5, GPT-4o, GPT-4o-mini and Gemma-2-9b-it reach clearly higher correlations: 0.44 to 0.54 with the World Values Survey and 0.57 to 0.68 with PEW.</div>
         </div>
         <div class="model-card">
           <div class="model-name">Regional coverage</div>
-          <div class="model-desc">Alignment is strongest for W.E.I.R.D. nations and weaker elsewhere, across every model tested.</div>
+          <div class="model-desc">Averaged over the five best models, alignment is strongest for W.E.I.R.D. nations and weaker elsewhere.</div>
         </div>
       </div>
     </section>
