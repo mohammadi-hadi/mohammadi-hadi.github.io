@@ -51,7 +51,7 @@ cv:
           - Technical lead of a recognition-and-rewards policy analysis with Dr. Sanli Faez (Universiteiten van Nederland) and university policy makers.
           - Building an e-learning programme for PhD candidates and researchers with the University of Amsterdam.
       - company: AcademicTransfer
-        position: AI & Data Science Expert
+        position: AI & Data Science Expert (part-time)
         start_date: 2024-01
         end_date: 2025-12
         location: Utrecht, The Netherlands
@@ -134,6 +134,11 @@ cv:
       - label: Languages
         details: Farsi (native), English (fluent), Dutch (A2, improving).
 
+    Open Source:
+      - bullet: '**[evalstack](https://github.com/mohammadi-hadi/evalstack)**: eleven Python libraries on PyPI that check how LLM evaluation goes wrong (judge bias, label reliability, calibration, leaderboards, experiments), each with tests and a DOI.'
+      - bullet: '**[trajectory-judge](https://github.com/mohammadi-hadi/trajectory-judge)**: a testbed for LLM judges on agent runs. Told to check each step, one judge flags all 200 faults that leave the reply unchanged and none of the 100 clean runs; reading only the reply, the same model cannot tell a faulty run from its correct twin.'
+      - bullet: '**[judgepanel](https://github.com/mohammadi-hadi/judgepanel)**: estimates how accurate LLM judges are without gold labels.'
+
     Selected Publications:
       - title: 'RA-DPO: Reliability-Aware Preference Optimization and Selective Prediction for Sexism Detection'
         authors:
@@ -157,6 +162,12 @@ cv:
         journal: 'INLG 2026 (ACL), Utrecht, long paper, pp. 733–745'
         date: 2026
         url: https://mohammadi.cv/publications/grpo-dpo-cot/
+      - title: 'Judging Without Gold: Gold-Free Estimation of LLM-Judge Accuracy and Its Failure Modes'
+        authors:
+          - '***Mohammadi, H.***'
+        journal: arXiv preprint
+        date: 2026
+        url: https://arxiv.org/abs/2612.28080
       - title: 'EvalMORAAL: Interpretable Chain-of-Thought and LLM-as-Judge Evaluation for Moral Alignment in Large Language Models'
         authors:
           - '***Mohammadi, H.***'
@@ -319,9 +330,12 @@ cv:
       - bullet: 'Dr. Robert A. Bagheri, Associate Professor, Methodology, Statistics & Data Science, Utrecht University'
       - bullet: 'Prof. Dr. Daniel Oberski, Professor of Social and Health Data Science, Utrecht University; Scientific Director, ODISSEI'
       - bullet: 'Dr. Anastasia Giachanou, Assistant Professor, Methodology, Statistics & Data Science, Utrecht University'
+      - bullet: 'Contact details on request.'
 
 design:
   theme: classic
+  page:
+    size: a4
   colors:
     name: 'rgb(30, 58, 95)'
     section_titles: 'rgb(30, 58, 95)'
