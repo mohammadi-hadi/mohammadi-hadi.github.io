@@ -33,10 +33,10 @@ cv:
         Data Science Expert at AcademicTransfer. I build production LLM systems
         for ranking, matching, and evaluation, and I study how to make them
         transparent, reliable, and culturally fair.
-      - 'Track record: six doctoral research projects, five competitively funded
-        projects (over €40K) led end to end, and production AI used by 22 Dutch
-        research universities and university medical centres. I release code and
-        data with my work.'
+      - 'Track record: six doctoral research projects, five grants won as
+        applicant or co-applicant (2023–2025, €40.9K in total), and production AI
+        used by 22 Dutch research universities and university medical centres. I
+        release code and data with my work.'
 
     Professional Experience:
       - company: AcademicTransfer
@@ -286,7 +286,7 @@ cv:
       - bullet: '**Best Oral Presentation**, IOPS Winter Conference 2025, for work on cultural moral alignment in LLMs (Dec 2025).'
       - bullet: '**Applied Data Science Grant, €5K**: CV Priority Sorter for fair prioritization; with R. A. Bagheri, G. Krempl, J. Sparla (Dec 2025).'
       - bullet: '**Applied Data Science Grant, €5K**: rule extraction from human evaluation with LLMs and RL; with A. Giachanou, S. Wang (Jun 2025).'
-      - bullet: '**CUCo Spark Grant, €9K**: ReDOSE, circular pharmaceutical industry using AI; with WUR, TU/e, and UMCU collaborators (Jul 2025).'
+      - bullet: '**CUCo Spark Grant, €9K**: ReDOSE: Moving Towards a Circular Pharmaceutical Ecosystem; with WUR, TU/e, and UMCU collaborators (Jul 2025).'
       - bullet: '**ENFIELD grant, €14.4K**: user perspectives on explainable AI, European Lighthouse to Manifest Trustworthy and Green AI (Dec 2024).'
       - bullet: '**Applied Data Science Grant, €7.5K**: reliability of annotations under model predictions and explanations; with P. Mosteiro Romero, A. Giachanou, M. Poesio (Dec 2023).'
       - bullet: '**Admission scholarship**, Explainable AI Summer School, TU Delft (Aug 2022).'
