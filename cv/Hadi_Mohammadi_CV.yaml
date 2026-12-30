@@ -316,9 +316,9 @@ cv:
         date: Nov 2021 – Nov 2022
 
     References:
-      - bullet: 'Dr. Robert A. Bagheri — Associate Professor, Methodology, Statistics & Data Science, Utrecht University — a.bagheri@uu.nl'
-      - bullet: 'Prof. Dr. Daniel Oberski — Professor of Social Data Science, Utrecht University; Scientific Director, ODISSEI — d.l.oberski@uu.nl'
-      - bullet: 'Dr. Anastasia Giachanou — Assistant Professor, Methodology, Statistics & Data Science, Utrecht University — a.giachanou@uu.nl'
+      - bullet: 'Dr. Robert A. Bagheri, Associate Professor, Methodology, Statistics & Data Science, Utrecht University'
+      - bullet: 'Prof. Dr. Daniel Oberski, Professor of Social and Health Data Science, Utrecht University; Scientific Director, ODISSEI'
+      - bullet: 'Dr. Anastasia Giachanou, Assistant Professor, Methodology, Statistics & Data Science, Utrecht University'
 
 design:
   theme: classic
