@@ -31,12 +31,12 @@ cv:
     Profile:
       - Researcher in explainable NLP (PhD, Utrecht University) and Senior AI &
         Data Science Expert at AcademicTransfer. I build production LLM systems
-        for ranking, matching, and evaluation, and I study how to make them
+        for ranking and matching, and I study how to evaluate them and make them
         transparent, reliable, and culturally fair.
       - 'Track record: six doctoral research projects, five grants won as
         applicant or co-applicant (2023–2025, €40.9K in total), and production AI
-        used by 22 Dutch research universities and university medical centres. I
-        release code and data with my work.'
+        for the job platform of 22 Dutch research universities and university
+        medical centres. I publish the code of most of my papers.'
 
     Professional Experience:
       - company: AcademicTransfer
@@ -46,9 +46,9 @@ cv:
         location: Utrecht, The Netherlands
         highlights:
           - 'R&D Specialist since Mar 2026: lead of the 2026 WBSO R&D programme, with two projects approved for Mar–Dec 2026: an MCP-based academic query engine and an explainable CV matching engine with recruiters in the loop.'
-          - 'Technical lead of the AI intelligence layer and applicant-tracking system used by 22 Dutch research universities and university medical centres.'
-          - 'Own the AI stack: CV creation and revision, semantic search, talent-pool matching, and best-candidate identification.'
-          - Lead a national recognition-and-rewards policy analysis with Dr. Sanli Faez (Universiteiten van Nederland) and university policy makers.
+          - 'Technical lead of the new AI layer and applicant-tracking system for the platform used by 22 Dutch research universities and university medical centres.'
+          - 'The AI layer covers CV creation and revision, semantic search, talent-pool matching, and best-candidate identification.'
+          - Technical lead of a recognition-and-rewards policy analysis with Dr. Sanli Faez (Universiteiten van Nederland) and university policy makers.
           - Building an e-learning programme for PhD candidates and researchers with the University of Amsterdam.
       - company: AcademicTransfer
         position: AI & Data Science Expert
@@ -83,7 +83,7 @@ cv:
         highlights:
           - Led the data science and BI team and its analytics roadmap.
           - Launched dynamic pricing and ML usage prediction, raising revenue by 5%.
-          - Cut maintenance costs by 8% and relocation costs by 3% with fleet intelligence; raised station utilisation by 11%.
+          - Cut maintenance costs by 8% and relocation costs by 3% with fleet intelligence; raised station utilisation by 11% with new dashboards.
           - Improved customer retention by 4.5% through user-behaviour analyses.
       - company: Bdood.bikes (shared bicycle system)
         position: Data Scientist
@@ -317,8 +317,8 @@ cv:
 
     References:
       - bullet: 'Dr. Robert A. Bagheri — Associate Professor, Methodology, Statistics & Data Science, Utrecht University — a.bagheri@uu.nl'
-      - bullet: 'Dr. Anastasia Giachanou — Assistant Professor, Methodology, Statistics & Data Science, Utrecht University — a.giachanou@uu.nl'
       - bullet: 'Prof. Dr. Daniel Oberski — Professor of Social Data Science, Utrecht University; Scientific Director, ODISSEI — d.l.oberski@uu.nl'
+      - bullet: 'Dr. Anastasia Giachanou — Assistant Professor, Methodology, Statistics & Data Science, Utrecht University — a.giachanou@uu.nl'
 
 design:
   theme: classic
