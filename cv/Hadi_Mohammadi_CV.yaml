@@ -134,7 +134,7 @@ cv:
       - label: Languages
         details: Farsi (native), English (fluent), Dutch (A2, improving).
 
-    Publications:
+    Selected Publications:
       - title: 'RA-DPO: Reliability-Aware Preference Optimization and Selective Prediction for Sexism Detection'
         authors:
           - '***Mohammadi, H.***'
