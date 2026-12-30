@@ -56,7 +56,7 @@ cv:
         end_date: 2025-12
         location: Utrecht, The Netherlands
         highlights:
-          - Cut HR hiring time by 20% with the CV Priority Sorter (active learning + LLMs), built with Utrecht University, TU Delft, and Maastricht University.
+          - "Built the CV Priority Sorter with Utrecht University, TU Delft, and Maastricht University: it learns from the CVs a hiring committee labels and suggests which ones to read first."
           - Raised candidate–job matching accuracy by 17% and halved manual effort with generative pipelines for CV insight extraction and de-identification.
           - Shipped transformer models on Azure ML with MLflow, Docker, and CI/CD; evaluated ranking with A/B tests, uplift analysis, and bandit simulations.
       - company: Utrecht University, School of Economics
